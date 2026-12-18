@@ -1,6 +1,6 @@
 # GenQA Fundamentals — manuscript (private)
 
-Working title: **GenQA Fundamentals: Software Testing Essentials with AI Agents** — Enrique A. De Coss.
+**GenQA Fundamentals: Software Testing Essentials with AI Agents** — Enrique A. De Coss.
 
 - Written in Markua for Leanpub's GitHub writing mode. `manuscript/Book.txt` sets the chapter order; `manuscript/Sample.txt` sets the free sample (Preface + Chapter 1 only).
 - Images go in `manuscript/resources/images/`.
