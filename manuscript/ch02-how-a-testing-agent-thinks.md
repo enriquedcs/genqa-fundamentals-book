@@ -199,5 +199,3 @@ Answer these four questions before you read the discussion:
 - At every **gate**, you decide. Green checks are not the same as good work.
 
 In the next chapter, let's finally open GenQA Studio, start it with the mock model (no API key, no cost) and run the login requirement through the first two agents from the browser. You will see every step of this chapter on the screen.
-
-Happy Bug Hunting!

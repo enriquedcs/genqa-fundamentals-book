@@ -10,7 +10,7 @@ Built from Enrique's own articles (QA Touch: "The Challenge of Being the Only Te
 - "Let's" for things we do together; speak from experience ("In my experience...").
 - Light humor, sometimes self-deprecating ("Just kidding").
 - Insist on doing, not only planning.
-- Close with a short summary and the signature "Happy Bug Hunting!" (chapter endings, preface, final words).
+- The signature "Happy Bug Hunting!" appears only three times: the end of the Preface, the end of Chapter 1 (the free sample) and the end of the book (Chapter 14 / Final Words). Every other chapter ends with a bridge to the next one ("In the next chapter, let's...").
 - Core ideas: "Agents propose; people decide." "We build applications and services for humans."
 
 ## Leave out
