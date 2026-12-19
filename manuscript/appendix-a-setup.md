@@ -2,5 +2,5 @@
 
 <!-- STATUS: outline -->
 
-Node, the repo, API keys, Ollama.
+Step-by-step installation for readers new to the terminal: Node, cloning the repo, starting the Studio with the mock model, then optional API keys and Ollama.
 
