@@ -4,7 +4,7 @@
 
 Have you ever started testing a feature and realized, halfway through, that nobody agreed on what "done" meant? The developer built one thing, the product owner imagined another, and you are in the middle with a bug that is not really a bug. It is a missing conversation.
 
-In my experience, most of those painful moments start in the same place: a requirement that was never turned into something testable. Quality does not start when the code is ready. It starts when somebody reads the requirement and asks, "how will we know this works?"
+In my experience, most of those painful moments start in the same place: a requirement that was never turned into something testable. Quality does not start when the code is ready. It starts when somebody reads the requirement and asks, "how are we going to test this?" Or, even better: "how will we know it works?"
 
 This chapter opens Part 2 of the book, and it is the first chapter of the testing lifecycle. We will take our login requirement and turn it, by hand, into three things every tester should be able to write: **user stories**, **acceptance criteria** and a **risk map**. Then we will watch the Requirements Analyst do the same, and we will catch it doing something its own instructions told it never to do.
 
