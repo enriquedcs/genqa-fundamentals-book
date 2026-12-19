@@ -1,8 +1,8 @@
 preface.md
 part1.md
 ch01-testing-in-the-age-of-genai.md
-ch02-tour-of-genqa-studio.md
-ch03-how-a-testing-agent-thinks.md
+ch02-how-a-testing-agent-thinks.md
+ch03-meet-genqa-studio.md
 part2.md
 ch04-requirement-to-testable-stories.md
 ch05-static-testing.md
