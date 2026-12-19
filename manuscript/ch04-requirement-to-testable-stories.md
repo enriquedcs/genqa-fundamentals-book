@@ -76,6 +76,25 @@ Let's write two for each story:
 
 Look at what I did **not** write. I did not invent the error message text, the page the user lands on, or what happens when "Remember me" is not checked. The requirement does not say. When you notice yourself filling a gap with an assumption, stop. That gap goes to step 5.
 
+A> **Acceptance criteria as the spec**
+A>
+A> You will hear three acronyms around this topic. If they are new to you, here they are in plain words:
+A>
+A> - **TDD, Test-Driven Development**: a developer writes a small failing test first, then the code that makes it pass.
+A> - **BDD, Behavior-Driven Development**: the team describes behavior in examples everybody can read, before building it. Given / When / Then comes from here.
+A> - **SDD, Spec-Driven Development**: the team writes the specification, with testable acceptance criteria, *before* an AI agent writes any code. The agent builds from the spec, and the tests check against the same spec.
+A>
+A> SDD is not a new idea; it is TDD and BDD thinking, made urgent by AI. When an agent writes the code, your acceptance criteria stop being notes for the team. They become the contract the agent builds from. If you can write good Given / When / Then, you already know half of SDD.
+A>
+A> Some teams and tools write the same contract in another format, called **EARS** (Easy Approach to Requirements Syntax): a WHEN condition followed by a SHALL behavior. Here is our lock rule both ways:
+A>
+A> - *Given* 4 failed attempts, *When* the user fails a 5th time, *Then* the account is locked for 15 minutes.
+A> - *WHEN* a user fails a 5th consecutive login attempt, *THE system SHALL* lock the account for 15 minutes.
+A>
+A> Different words, same discipline: one situation, one action, one result you can observe. Learn the discipline, and any format will feel familiar.
+A>
+A> One more reason to be careful: if an agent builds from your criteria, every invented detail in them becomes code and tests. Keep that in mind when you reach the judge exercise at the end of this chapter.
+
 ### Step 3: Pull out the business rules
 
 **Business rules** are the facts that must always be true, whatever the user does. They are usually numbers, limits, formats and permissions. They are worth listing separately because many stories and test cases will depend on the same rule.
