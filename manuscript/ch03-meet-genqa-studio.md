@@ -56,7 +56,7 @@ You did not configure any AI model, and that is on purpose. By default the Studi
 
 T> The commands and versions in this book can change over the years. If a step does not work, check Appendix A and the README of the genqa-studio repository first; they are kept up to date.
 
-## Stop 1: The home page
+## First stop: The home page
 
 {width: "90%"}
 ![The home page of GenQA Studio: the crew of eight agents, one per stage of the testing lifecycle.](images/ch03-home.png)
@@ -69,7 +69,7 @@ At the top there are two buttons. **Open the Studio** runs the whole crew; **Try
 
 **Note it.** Write one observation and one question in your notes before you move on.
 
-## Stop 2: One agent, one module
+## Second stop: One agent, one module
 
 Click the **Static Tester** card. You already know this agent from Chapters 1 and 2, so it is the perfect place to start.
 
@@ -94,7 +94,7 @@ There is one more fold, **Artifacts this agent built on**. Open it. The Static T
 
 **Note it.** How many findings did the model write, and how many did code add?
 
-## Stop 3: The whole crew, step by step
+## Third stop: The whole crew, step by step
 
 Click **Studio** in the top menu. This is the main stage.
 
@@ -125,7 +125,7 @@ Click **Run pipeline** again and approve every stage until the end, so you can s
 
 T> If you uncheck **Step by step**, the crew runs from start to end without stopping, and you review everything afterwards. That is useful for demos and when you only want to look. For real work, keep the gate.
 
-## Stop 4: The surprise
+## Last stop: The surprise
 
 Here is the surprise I promised. Go back to the **Static Tester** module. Delete the login requirement and paste the second example from the repository, the coupon feature:
 
