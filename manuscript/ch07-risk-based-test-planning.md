@@ -141,7 +141,7 @@ Read the plan with two questions in mind: *did it miss anything we know?* and *d
 **Discussion.**
 
 1. **The entry criteria lost a finding.** They say *"ST-01 to ST-03"*. But the Static Tester produced four findings: the fourth one, **ST-C01**, "user-friendly", was added by code. The planner simply did not see it as part of the list. A small gap, but it means "user-friendly" could reach testing still undefined. And remember the three findings *you* added in Chapter 5 at the gate; they belong here too.
-2. **"Forgot password" is out of scope.** In Chapter 4, *"Is there a 'Forgot password' flow in scope?"* was an **open question** for the product owner. The planner answered it, quietly, by putting it in the out-of-scope list. Maybe the answer is right. But scope is a business decision, and an agent just made it. When an open question disappears from one artifact and shows up as a decision in the next one, stop and ask who decided.
+2. **"Forgot password" is out of scope.** In Chapter 4, *"Is there a 'Forgot password' flow in scope?"* was an **open question** for the product owner. The planner answered it, quietly, by putting it in the out-of-scope list. Maybe the answer is right. But scope is a business decision, and an agent just made it. When an open question disappears from one artifact and shows up as a decision in the next one, stop and ask who decided. And here is the part I want you to remember: the Test Planner's instructions *say* not to decide open questions. Like the Requirements Analyst in Chapter 4, it broke its own rule, and no code check noticed. Instructions guide an agent; they do not guarantee anything. That is what the gate is for.
 3. **Nothing says every P1 risk was tested.** "100% of P1 *cases* pass" sounds strong, but if there is only one weak case for R-02, it can pass while the lock rule is barely tested. A stronger criterion: *"Every P1 risk is covered by at least one passing case for each of its rules."* You will see in Chapter 8 why this matters a lot for our lock.
 4. **Approve with changes.** The structure, the priorities and the roles are good. Add ST-C01 and your own findings to the entry criteria, move "Forgot password" back to an open question until the product owner answers, and add the risk-coverage exit criterion. Then approve.
 
@@ -158,7 +158,7 @@ T> The load testing line is a good example of honesty: *"target not defined yet"
 
 ## Under the hood (optional)
 
-The Test Planner lives in `packages/core/src/agents/test-planner.ts`. Its instructions carry the rules from this chapter almost word for word: every risk gets a priority; exposure 6–9 is P1, 3–4 is P2, 1–2 is P3 unless justified; open static findings go to the entry criteria; exit criteria are measurable; and the roles include the human who approves.
+The Test Planner lives in `packages/core/src/agents/test-planner.ts`. Its instructions carry the rules from this chapter almost word for word: every risk gets a priority; exposure 6–9 is P1, 3–4 is P2, 1–2 is P3 unless justified; open static findings go to the entry criteria; exit criteria are measurable; the roles include the human who approves; it follows the test lead's notes on what will be tested; and it must not decide open questions, only list them as pending.
 
 The **high-exposure risks are P1** check recalculates the exposure from the analysis itself, likelihood times impact, instead of trusting the number the agent wrote. When two artifacts can disagree, code goes back to the source.
 
