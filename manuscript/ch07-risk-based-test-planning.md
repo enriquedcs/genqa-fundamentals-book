@@ -145,6 +145,15 @@ Read the plan with two questions in mind: *did it miss anything we know?* and *d
 3. **Nothing says every P1 risk was tested.** "100% of P1 *cases* pass" sounds strong, but if there is only one weak case for R-02, it can pass while the lock rule is barely tested. A stronger criterion: *"Every P1 risk is covered by at least one passing case for each of its rules."* You will see in Chapter 8 why this matters a lot for our lock.
 4. **Approve with changes.** The structure, the priorities and the roles are good. Add ST-C01 and your own findings to the entry criteria, move "Forgot password" back to an open question until the product owner answers, and add the risk-coverage exit criterion. Then approve.
 
+### Take it to your team
+
+Once the plan is approved, you usually need it as a document: for the release meeting, for the client, for an audit. GenQA Studio has a page for exactly that, **One-page plan**. You give it the base that only you know: the project, the release, the testing dates, who approves, **what you will test**, and any notes or assumptions. The "what we will test" notes go to the Test Planner as context, so the draft follows your scope instead of guessing it.
+
+The crew drafts the plan, the page shows it as one page, and the export button stays locked until you tick *"I reviewed this plan with my team and approve it for export"*. Then you choose the format: Word, PDF or Markdown. Every open question and every static finding is listed at the bottom, the code-added ones included, so nothing gets lost on the way to the document.
+
+{width: "90%"}
+![The One-page plan page: the base only you know, then a draft you review before exporting.](images/ch07-plan-form.png)
+
 T> The load testing line is a good example of honesty: *"target not defined yet"*. The agent did not invent a number; it said why something is out. That is the behavior you want to praise and keep in your own plans.
 
 ## Under the hood (optional)
