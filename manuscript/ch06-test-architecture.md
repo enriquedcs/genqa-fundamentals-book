@@ -1,4 +1,4 @@
-# Test Architecture and the Test Pyramid
+# Test Architecture: Choosing the Shape of Your Suite
 
 <!-- STATUS: first draft (2026-12-19). Voice: style/voice-guide.md. Agent output: mock fixture for login.md. -->
 
