@@ -13,6 +13,7 @@ In Part 2 we decided *what* to test. Part 3 starts with *where*. In this chapter
 By the end of this chapter you will be able to:
 
 - explain the test pyramid and why its shape matters;
+- compare the pyramid with the trophy, the honeycomb and the ice-cream cone, and choose a shape by architecture;
 - name the common test layers and what each one is good at catching;
 - place each check at the **lowest layer that can catch the defect**;
 - describe the main automation patterns in plain words: Page Object, fixtures, test data builders and API seeding;
@@ -53,8 +54,6 @@ The lock counter is pure logic. A unit test can check the 4th, 5th and 6th attem
 
 The upside-down version, many e2e tests and few unit tests, has a name in our industry: the **ice-cream cone**. It is the suite from the opening of this chapter.
 
-T> Some teams draw other shapes, like a trophy with a bigger middle of integration tests. The shape can change with the product. The rule above does not.
-
 ### Where each login check lives
 
 Let's apply the rule to our stories and risks from Chapter 4:
@@ -72,6 +71,56 @@ Let's apply the rule to our stories and risks from Chapter 4:
 | Login is "fast" | Performance | After the product owner gives a number |
 
 Two e2e tests for the whole feature. Everything else lives lower. That is a healthy pyramid.
+
+### Is the pyramid still relevant?
+
+Short answer: **the rule is; the exact shape depends on what you are building.** Let's see why, because you will hear this debate in every team and every conference.
+
+The pyramid was born as a **cost argument**. When it became popular, tests above the unit level were slow, hard to set up and expensive to keep. Since then, three things changed. Tools made API and integration tests much faster. Many products became sets of services that talk to each other, so a lot of bugs now live in the conversations *between* pieces, not inside them. And AI made writing tests, even end-to-end tests, much cheaper.
+
+So the industry drew new shapes. Here are the ones you will meet most often:
+
+{width: "95%"}
+![Four shapes of a test suite. The shape follows the architecture; the cone is the one to avoid.](images/ch06-shapes.png)
+
+- **The pyramid**: most tests at the unit level. A great fit when the product is mostly logic: calculations, rules, algorithms.
+- **The trophy**: a thin base of static checks (types, linters), a small unit layer, a big middle of integration tests, and a few e2e tests on top. Popular for web front ends, where components only make sense together.
+- **The honeycomb**: a few tests on implementation details, **most tests at the integration level**, and a few tests of the whole system together. It was described by Spotify's engineers for microservices, where each service is small and the risk is in how it talks to others.
+- **The ice-cream cone**: mostly e2e and manual tests, very few below. Not a strategy; a warning sign.
+
+### Why I lean toward the honeycomb
+
+If you ask me which shape fits most products I see today, I lean toward the **honeycomb**. Most modern products are services: a front end calling an API, the API calling a database and other services. In that world, a test that calls the real API with a real database catches what users actually suffer, and it is still fast enough to run on every change. Unit tests are still valuable for pure logic, but a suite full of unit tests that mirror the code line by line breaks every time someone refactors, while the behavior did not change at all.
+
+Let's redraw our login as a honeycomb and compare:
+
+| Check | Pyramid (above) | Honeycomb |
+|---|---|---|
+| 5th failed attempt locks the account | Unit | **API, with a real database** |
+| Lock lasts exactly 15 minutes | Unit | API, with a controllable clock |
+| Wrong password returns an error | API | API |
+| A locked account cannot log in | API | API |
+| Error messages do not reveal registered emails | (not placed) | API |
+| "Remember me" lasts 30 days | API | API |
+| A user logs in and sees their account | E2E | E2E |
+| A locked user sees the lock message | E2E | E2E |
+| Counting logic edge cases (e.g. counter reset) | Unit | Unit, only if the logic is complex |
+
+Same two e2e tests at the top. The difference is the middle: the honeycomb tests the lock rule *through the API*, where it really lives together with the database and the session, instead of testing the counter function alone. If a developer rewrites the counter tomorrow, the honeycomb tests do not care; they only care that the fifth attempt still locks the account.
+
+Neither column is wrong. They are two architectures for two contexts, and **choosing between them is a team decision**, written down in the test architecture, not a matter of taste for each test.
+
+### What does not expire
+
+Whatever shape your team draws, these ideas hold, and they will still hold when the next shape becomes fashionable:
+
+1. **Test each behavior at the lowest layer that can catch the defect.** In a honeycomb, that layer is often the API, because that is where the defect lives.
+2. **The shape follows the architecture and the risks**, not a diagram from a conference talk. Logic-heavy: pyramid. Service-heavy: honeycomb. Front-end-heavy: trophy.
+3. **AI made writing tests cheaper, not running or maintaining them.** An e2e test generated in ten seconds is still slow, still fragile, and still somebody's job to fix at night.
+4. **A test that passes is not the same as a test that checks something.** AI can generate tests that pass every gate and assert almost nothing. We will learn to catch them in Chapter 10.
+5. **Risk decides the depth.** The shape tells you where tests live; the risk map from Chapter 4 tells you how many each area deserves. That is Chapter 7.
+
+**Exercise 6.2 (paper).** Draw the shape of the test suite in your current project, as it is today, not as it should be. Which of the four does it look like? Now draw the shape you think it *should* have, and write one sentence explaining why, based on your architecture.
 
 ### Patterns, in plain words
 
@@ -145,7 +194,8 @@ Go back to the Test Architect's table and read every **purpose** with the tracea
 2. Find one item that names something that may not exist.
 3. What is missing, given our open questions?
 4. Read the test data strategy with the contradiction lens from Chapter 5. Anything?
-5. Approve or reject?
+5. Is this the right *shape* for a login that lives behind an API?
+6. Approve or reject?
 
 **Discussion.**
 
@@ -153,7 +203,8 @@ Go back to the Test Architect's table and read every **purpose** with the tracea
 2. **"POST /auth/login"**. A very likely name for a login endpoint, and maybe the real one. But nobody told the agent. An architecture that names endpoints, tables or screens that nobody confirmed is a guess dressed as a decision. Mark it as an assumption to verify with the developers.
 3. **Performance is missing.** We have an open question about "fast". Until the product owner answers, there is no performance layer, and that is acceptable, as long as the architecture says so. A good addition: *"Performance: pending a response-time target (open question)."*
 4. **A small contradiction.** The test data strategy says *"no shared mutable accounts"*, and in the same sentence it proposes *"a dedicated locked@example.com user"* that is reset by an API call. A single locked user shared by every test that needs one is exactly a shared mutable account. Two lock tests running in parallel will step on each other. Better: every lock test creates its own user and locks it. The four lenses work on any document, including an agent's.
-5. **Approve with changes.** The structure is excellent: the pyramid, the patterns, the data strategy and the CI order are what a senior architect would propose. Remove "email validation" (or confirm it with the product owner), mark the endpoint as an assumption, add the pending performance layer, fix the locked user, and approve.
+5. **The shape is a pyramid, 45% unit.** For a login behind an API with a database, a honeycomb would move most of the lock and session checks to the API layer, as in our table. Both pass the code checks; which one fits is a team decision based on the architecture, and the agent should explain its choice. This one did not.
+6. **Approve with changes.** The structure is excellent: the pyramid, the patterns, the data strategy and the CI order are what a senior architect would propose. Remove "email validation" (or confirm it with the product owner), mark the endpoint as an assumption, add the pending performance layer, fix the locked user, decide the shape with your team, and approve.
 
 W> Agents trust the work they receive, exactly as written. An invented detail approved at one gate becomes a "fact" for every agent after it. The earlier you catch it, the cheaper it is.
 
@@ -162,7 +213,7 @@ W> Agents trust the work they receive, exactly as written. An invented detail ap
 The Test Architect lives in `packages/core/src/agents/test-architect.ts`, under 100 lines. Two parts are worth a look:
 
 - **The list of allowed layers** at the top: unit, component, api, contract, e2e, visual, performance, security. If the model answers with a layer that is not on the list, validation rejects it and the agent gets its second try (Chapter 2).
-- **The instructions** fix two decisions for the whole book: the pyramid as the default shape, and Playwright with TypeScript for UI automation. Your team may choose differently; you would change the instructions, not the code around them.
+- **The instructions** ask the agent to choose the shape that fits the architecture (pyramid, honeycomb or trophy) and to say why, and they fix Playwright with TypeScript for UI automation. Your team may decide differently; you would change the instructions, not the code around them.
 
 On the Studio page, the **Tech stack** field travels to this agent as context. Try it with a real model in Chapter 13: the proposed tools change with the stack, and the pyramid rule does not.
 
@@ -170,6 +221,7 @@ On the Studio page, the **Tech stack** field travels to this agent as context. T
 
 - A **test architecture** decides where each kind of test lives, which tools and patterns it uses, where it runs and in which order.
 - The **test pyramid**: many fast tests at the bottom, few slow tests at the top. The rule: **test each behavior at the lowest layer that can catch the defect**. The upside-down version is the **ice-cream cone**.
+- The **shape follows the architecture**: pyramid for logic-heavy code, **trophy** for front ends, **honeycomb** for services, with most tests at the integration level. The lowest-layer rule holds in all of them.
 - **Patterns** keep suites alive for years: Page Object, fixtures, test data builders, API seeding.
 - **Test data**: every test creates its own. **CI**: fastest first.
 - Code checks the **shape** of the pyramid on every run. It cannot check where each idea came from.
