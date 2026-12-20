@@ -52,7 +52,11 @@ Read the login requirement and look for people with goals. I see three:
 
 Notice US-02. Nobody "wants" to be locked out. But the account owner wants the lock to exist, to protect them. Finding the real person behind a rule is a small trick that makes the *why* honest.
 
-**A quick quality check: INVEST.** A good story is **I**ndependent, **N**egotiable, **V**aluable, **E**stimable, **S**mall and **T**estable. For this book, the last letter matters most: if you cannot imagine how to test a story, it is not ready. All three of ours pass.
+**A quick quality check: INVEST.** A good story is **I**ndependent, **N**egotiable, **V**aluable, **E**stimable, **S**mall and **T**estable. All three of ours pass.
+
+That is how it should be. Now let's be honest about how it often is. Many companies do not follow INVEST, or they ignore it when the pressure comes: a hard deadline, a promise already made to a client, a project that was impossible from the first day. If that sounds like your team, you are not alone. I have seen it in startups and in big enterprises.
+
+When you cannot win every letter, fight for the last one. A story may be too big, or depend on three others, but before anyone says it is *ready for QA*, it must be **testable**: everybody agrees on what we will observe when it works. That is your minimum, and it is worth defending, because a story nobody can test is a story nobody can call done.
 
 ### Step 2: Write acceptance criteria in Given / When / Then
 
