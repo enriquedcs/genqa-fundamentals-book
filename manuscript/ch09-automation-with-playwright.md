@@ -16,6 +16,10 @@ TODO
 
 TODO: use the module from the Studio web app. (Code tag: ch09 in genqa-studio)
 
+## Sidebar: the same test with Screenplay
+
+TODO: the login lock test from this chapter rewritten with the Screenplay pattern (actor, abilities, tasks, questions), side by side with the Page Object version. No change to genqa-studio's generated code.
+
 ## Judge the agent
 
 TODO: exercise comparing the agent's output against the checklist.

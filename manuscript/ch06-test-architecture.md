@@ -16,7 +16,7 @@ By the end of this chapter you will be able to:
 - compare the pyramid with the trophy, the honeycomb and the ice-cream cone, and choose a shape by architecture;
 - name the common test layers and what each one is good at catching;
 - place each check at the **lowest layer that can catch the defect**;
-- describe the main automation patterns in plain words: Page Object, fixtures, test data builders and API seeding;
+- describe the main automation patterns in plain words: Page Object, Screenplay, fixtures, test data builders and API seeding;
 - outline a test data strategy, environments and CI stages;
 - judge an AI-proposed architecture, and trace an error back to where it was born.
 
@@ -131,6 +131,23 @@ When you automate, a few **patterns** keep the suite readable for years. You wil
 - **Test data builders**: small helpers that create valid test data with unique values, so tests never fight over the same user.
 - **API seeding**: create the data a test needs through the API, not by clicking through the UI. Faster, and it does not fail because some other screen changed.
 
+**Another way to organize UI and API tests: the Screenplay pattern.** Remember the user stories from Chapter 4? *As a registered user, I want to log in...* The Screenplay pattern writes tests the same way: as a story about people doing things.
+
+- An **actor** is a person in the story, like *Ana, a registered user*.
+- The actor has **abilities**: browse the web, call the API.
+- The actor performs **tasks**: *log in*, *fail to log in five times*.
+- The actor asks **questions**: *is my account locked?*, *what message do I see?*
+
+Here is the same check written both ways, in plain words:
+
+| Page Object | Screenplay |
+|---|---|
+| Open the login page. Fill the email field. Fill the password field. Click "Log in". Check the error message. | **Ana** *attempts to log in* with a wrong password, five times. **Ana** *asks*: is my account locked? |
+
+The Page Object version follows the *screen*. The Screenplay version follows the *person and the goal*, which is why it reads like the story we wrote in Chapter 4. And because Ana's tasks do not say *how* she logs in, the same test can run through the browser or straight through the API, by giving her a different ability. That is very handy in a honeycomb, where most checks live at the API level.
+
+Which one should you use? **Page Object** is simpler: fewer pieces, easy to learn, and perfect for small and medium suites. It is the pattern GenQA Studio generates, and the one we use in Chapter 9. **Screenplay** asks for more structure at the start, and pays it back in large suites that mix API and UI tests and need to stay readable for years. Many teams start with Page Object and move to Screenplay when the suite grows. Both are fine; mixing them without a decision is not.
+
 ### Data, environments and CI
 
 Three more decisions complete the architecture:
@@ -222,7 +239,7 @@ On the Studio page, the **Tech stack** field travels to this agent as context. T
 - A **test architecture** decides where each kind of test lives, which tools and patterns it uses, where it runs and in which order.
 - The **test pyramid**: many fast tests at the bottom, few slow tests at the top. The rule: **test each behavior at the lowest layer that can catch the defect**. The upside-down version is the **ice-cream cone**.
 - The **shape follows the architecture**: pyramid for logic-heavy code, **trophy** for front ends, **honeycomb** for services, with most tests at the integration level. The lowest-layer rule holds in all of them.
-- **Patterns** keep suites alive for years: Page Object, fixtures, test data builders, API seeding.
+- **Patterns** keep suites alive for years: Page Object (or **Screenplay**, which writes tests as a story of actors, tasks and questions), fixtures, test data builders, API seeding.
 - **Test data**: every test creates its own. **CI**: fastest first.
 - Code checks the **shape** of the pyramid on every run. It cannot check where each idea came from.
 - Errors **travel**: an invented rule approved in Chapter 4 became an architecture decision here. Every gate is a chance to stop it.
