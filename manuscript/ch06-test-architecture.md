@@ -127,11 +127,14 @@ Whatever shape your team draws, these ideas hold, and they will still hold when 
 When you automate, a few **patterns** keep the suite readable for years. You will see them in Chapter 9; here are the ideas:
 
 - **Page Object**: one file per screen that knows where its buttons and fields are. Tests say *"log in as this user"*, not *"click the third button"*. When the screen changes, you fix one file, not fifty tests.
+- **Screenplay**: tests written as a story of people doing things, with actors, tasks and questions. An alternative to Page Object; we look at it closely below.
 - **Fixtures**: ready-made setup that every test can ask for, like a logged-in user or a clean browser. Tests stay short and focused.
 - **Test data builders**: small helpers that create valid test data with unique values, so tests never fight over the same user.
 - **API seeding**: create the data a test needs through the API, not by clicking through the UI. Faster, and it does not fail because some other screen changed.
 
-**Another way to organize UI and API tests: the Screenplay pattern.** Remember the user stories from Chapter 4? *As a registered user, I want to log in...* The Screenplay pattern writes tests the same way: as a story about people doing things.
+#### The Screenplay pattern
+
+Remember the user stories from Chapter 4? *As a registered user, I want to log in...* The Screenplay pattern writes tests the same way: as a story about people doing things.
 
 - An **actor** is a person in the story, like *Ana, a registered user*.
 - The actor has **abilities**: browse the web, call the API.
