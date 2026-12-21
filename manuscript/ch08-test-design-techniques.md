@@ -12,6 +12,7 @@ This is the last chapter of Part 3, and the most hands-on so far. Let's design t
 
 By the end of this chapter you will be able to:
 
+- explain each technique in one simple sentence, with an everyday example;
 - use **equivalence partitioning** to pick one test per group of inputs that behave the same;
 - use **boundary value analysis** to test the edges, where most defects live;
 - use a **decision table** when several conditions combine;
@@ -24,86 +25,175 @@ By the end of this chapter you will be able to:
 
 We will focus on the most interesting part of our login: the lock rule. *"After 5 failed attempts the account is locked for 15 minutes."* One sentence, and enough design work for a whole chapter.
 
+Before we start, here are all the techniques in one sentence each. If you only remember this table, you already have the most important part of the chapter:
+
+| Technique | In one sentence |
+|---|---|
+| **Equivalence partitioning** | Group the inputs that behave the same, and test one from each group. |
+| **Boundary value analysis** | Test the edges of each group, because that is where bugs hide. |
+| **Decision table** | When several conditions mix, write every combination and its result. |
+| **State transition** | When the result depends on what happened before, test every move from one state to another. |
+| **Use case** | Follow a real user's journey from start to end. |
+| **Error guessing** | Use experience to test what usually breaks. |
+| **Traceability matrix** | Check that every story and risk has a test, so gaps become visible. |
+
+Now let's take them one by one.
+
 ### Equivalence partitioning
 
-Inputs that the system treats the same way form an **equivalence partition**, or class. If one value in the class works, the others very likely work too, so one test per class is enough.
+**In one sentence:** group the inputs that behave the same, and test one value from each group instead of testing them all.
 
-For the **number of consecutive failed attempts** before the next try:
+**An everyday example.** When you cook soup, you do not taste every spoonful. One spoon tells you how the whole pot tastes. But if you cook two pots, you taste each one. A *group* is a pot; one test is one spoon.
 
-| Partition | Values | Expected behavior |
+**How it works:**
+
+1. Find the groups: values that the system should treat the same way.
+2. Pick one value from each group.
+3. Write one test per group.
+
+**Applied to login.** Look at the number of failed attempts. Any number from 0 to 4 should behave the same: the account stays open. Any number from 5 up should behave the same: the account is locked. Two groups, so two tests:
+
+| Group | Values | Expected behavior |
 |---|---|---|
 | Below the limit | 0 to 4 | A failed attempt shows the error; the account stays open |
 | At or above the limit | 5 or more | The account is locked |
 
-For the **credentials**: correct email and password; registered email with a wrong password; unregistered email; empty fields. Four classes, four tests, instead of testing a hundred random passwords.
+The same idea works for the credentials. Four groups: correct email and password; registered email with a wrong password; unregistered email; empty fields. Four tests, instead of a hundred random passwords.
 
-The power of this technique is in the deleting. When an AI gives you ten cases with ten different wrong passwords, equivalence partitioning tells you nine of them are the same test.
+**With AI.** Remember the soup: one spoon per pot. When an AI gives you ten cases with ten different wrong passwords, they are ten spoons from the same pot. Keep one and delete nine. With AI, this technique is less about writing tests and more about **deleting the ones that repeat**.
 
 ### Boundary value analysis
 
-Defects love the edges. A developer writes `>` instead of `>=`, and the lock happens on the 6th attempt instead of the 5th. **Boundary value analysis** tests the values right at the edges of each partition.
+**In one sentence:** test the edges of each group, because that is where bugs hide.
 
-For the lock rule, the classic three-value version tests *just below, at, and just above* each boundary:
+**An everyday example.** A store says it is "open until 9 p.m." What happens at 8:59, at 9:00 and at 9:01? That is exactly where the confusion lives: is 9:00 still open? Software has the same problem with every limit.
 
-| Boundary | Below | At | Above |
+**How it works:**
+
+1. Find each limit in the requirement: a number, a time, a size.
+2. Test **just below** the limit, **at** the limit, and **just above** it.
+
+A developer types `>` instead of `>=`, and the lock happens on the 6th attempt instead of the 5th. A test in the middle of the group would never notice. A test at the edge would.
+
+**Applied to login:**
+
+| Limit | Just below | At | Just above |
 |---|---|---|---|
 | Failed attempts that lock | 4th attempt: still open | 5th attempt: locked | 6th attempt: still locked |
 | Lock duration | 14 min 59 s: still locked | 15 min: open again | 15 min 1 s: open |
 | "Remember me" session | Day 29: still signed in | Day 30: signed in, last day | Day 31: must log in again |
 
-Look at the lock duration row. Is the account open at exactly 15:00, or only after it? The requirement does not say. Boundaries are where requirements are vaguest, so boundary analysis keeps producing questions for the product owner. And testing it does not mean waiting fifteen minutes. In Chapter 6 we placed this check at a layer where the clock can be controlled. Good architecture makes good design possible.
+Look at the lock duration row. Is the account open at exactly 15:00, or only after it? The requirement does not say, just like the store at 9:00. Limits are where requirements are vaguest, so this technique keeps producing questions for the product owner. And testing it does not mean waiting fifteen minutes: in Chapter 6 we placed this check where the clock can be controlled.
+
+**With AI.** Remember the store: 8:59, 9:00, 9:01. AI often tests *one* side of a limit and calls it a boundary test. Count the values: for every limit, you want below, at and above. If one is missing, the edge is not really tested.
 
 ### Decision tables
 
-When several conditions combine, it is easy to miss a combination. A **decision table** lists every combination and the expected result.
+**In one sentence:** when several conditions mix, write every combination in a table, with the result each one should give.
 
-For a login attempt, three conditions matter: is the password correct? is the account locked? is this the 5th consecutive failure?
+**An everyday example.** A vending machine asks two questions: did you put in enough money? Is the product in stock? Two questions, two answers each, four combinations: you get the product, you get your money back, you get a "sold out" message... It is easy to forget one combination, unless you write them all in a table.
+
+**How it works:**
+
+1. List the conditions (the yes/no questions).
+2. Write every combination as a column.
+3. For each column, write the expected result.
+4. Look for the column nobody thought about.
+
+**Applied to login.** Three questions matter for a login attempt: is the password correct? Is the account locked? Is this the 5th failure in a row?
 
 | Rule | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
 | Password correct? | Yes | No | No | Yes or No |
 | Account locked? | No | No | No | **Yes** |
-| 5th consecutive failure? | – | No | Yes | – |
+| 5th failure in a row? | – | No | Yes | – |
 | **Result** | Logged in | Error, stays open | Error, **account locks** | **Rejected: locked**, even with the right password |
 
-Rule 4 is the one teams forget: *a locked account with the correct password must still be rejected.* If a developer checks the password before checking the lock, the lock is useless. A decision table puts that case right in front of you.
+Rule 4 is the one teams forget: *a locked account with the correct password must still be rejected.* If a developer checks the password before checking the lock, the lock is useless. The table puts that case right in front of you.
+
+**With AI.** Remember the vending machine: every combination, not only the usual ones. AI tends to write the combinations people usually write, which are the happy ones. Ask for the complete table, then look for your "rule 4": the combination that seems strange, and is exactly where the bug is.
 
 ### State transition testing
 
-Some behavior depends on **history**: what happened before. The account is not just "valid" or "invalid"; it moves between **states**. **State transition testing** draws the states and the events that move between them, then tests each transition.
+**In one sentence:** when the result depends on what happened before, draw the states and test every move from one to another.
+
+**An everyday example.** Your phone. The same button does different things depending on whether the phone is **locked** or **unlocked**. And after several wrong PINs, it locks you out for a while. What happens next depends on the *state*, not only on what you press.
+
+**How it works:**
+
+1. Name the states (for example, Active and Locked).
+2. Draw an arrow for every event that moves from one state to another.
+3. Write one test per arrow.
 
 {width: "85%"}
 ![The account's states. Every arrow is a test, and the dashed one is a question for the product owner.](images/ch08-account-states.png)
 
-Our account has two main states, **Active** and **Locked**, and the failed-attempt counter lives inside Active:
+**Applied to login.** Our account works just like the phone. It has two states, **Active** and **Locked**, and the failed-attempt counter lives inside Active:
 
-- Active + failed attempt (counter < 4) → Active, counter + 1
+- Active + failed attempt (counter below 4) → Active, counter + 1
 - Active + 5th failed attempt → **Locked**
 - Locked + any attempt → Locked (rejected)
 - Locked + 15 minutes pass → **Active**, counter back to 0
-- Active + successful login → Active, counter **reset?** This one is the open question from Chapter 5. The diagram shows it dashed, because nobody has decided yet.
+- Active + successful login → Active, counter **reset?** This is the open question from Chapter 5. The diagram shows it dashed, because nobody has decided yet.
 
 Every arrow is a test. And the dashed arrow is a gift: drawing the states revealed, once again, a question the requirement never answered.
 
-### Use cases and error guessing
+**With AI.** Remember the phone: one test per arrow. AI may label a case "state transition" when it checks only one move. Count the arrows in your diagram and count the tests. If there are five arrows and one test, it is not state transition testing yet.
 
-Two more techniques complete the classic toolbox:
+### Use case testing
 
-- **Use case testing** follows a user's whole journey, step by step, including alternative paths: log in, fail, get locked, wait, log in again. It is the natural technique for e2e tests.
-- **Error guessing** uses experience: *what usually breaks here?* Copying a password with a trailing space. Two tabs logging in at the same time. Uppercase letters in the email. No formula, just the memory of past bugs. This is where experienced testers shine, and where you should be generous with exploratory time.
+**In one sentence:** follow a real user's journey from start to end, including the moments when things go wrong.
+
+**An everyday example.** Testing a car by driving a whole trip, from home to the office, and not only checking the brakes in the garage. On the way you meet traffic, a closed street, a detour: the alternative paths.
+
+**How it works:**
+
+1. Write the main journey, step by step.
+2. Add the alternative paths: errors, cancellations, detours.
+3. Test the journey as one story.
+
+**Applied to login.** Ana logs in, types the wrong password five times, gets locked, waits, and logs in again. One story that crosses several rules. This is the natural technique for end-to-end tests.
+
+**With AI.** Remember the whole trip. AI is good at writing journeys, and also at inventing places on the map that do not exist, like the "dashboard" from Chapter 4. Check every step of the journey against the requirement.
+
+### Error guessing
+
+**In one sentence:** use experience to test the things that usually break.
+
+**An everyday example.** A mechanic who listens to an engine for ten seconds and says "check the belt". No formula, just years of seeing the same problems.
+
+**How it works:**
+
+1. Ask: *what has broken in features like this before?*
+2. Make a list of those situations.
+3. Test them.
+
+**Applied to login.** A password copied with a space at the end. Two browser tabs logging in at the same time. Uppercase letters in the email. The user pressing "Log in" twice very fast.
+
+**With AI.** Remember the mechanic. AI has read about thousands of common bugs, so it can suggest a good general list, and that is a real help. But it has not seen *your* engine: the incidents of your team and the history of your system (Chapter 1, principle 4). Take its list, then add yours.
 
 ### The traceability matrix
 
-Finally, connect everything. A **traceability matrix** shows, for each story and risk, which test cases cover it. Its job is to make gaps visible:
+**In one sentence:** a table that checks that every story and every risk has at least one test, so the gaps become visible.
+
+**An everyday example.** A guest list at a party. Every name on the list, and next to it, whether that person arrived. An empty line means somebody is missing.
+
+**How it works:**
+
+1. List every story and every risk.
+2. Next to each one, write the tests that cover it.
+3. Look for empty lines, and for important lines with only one thin test.
+
+**Applied to login:**
 
 | Story / Risk | Covered by |
 |---|---|
-| US-01 Log in | EP credential classes, decision table rules 1 and 2 |
-| US-02 Lock | BVA attempts 4/5/6, BVA lock duration, decision table rules 3 and 4, state transitions |
-| US-03 Remember me | BVA day 29/30/31 |
+| US-01 Log in | Credential groups, decision table rules 1 and 2 |
+| US-02 Lock | Boundaries 4/5/6, lock duration, decision table rules 3 and 4, state transitions |
+| US-03 Remember me | Boundaries day 29/30/31 |
 | R-02 Lock does not trigger (P1) | Everything in US-02 |
 
-If a row is empty, something is not tested. If a P1 risk has only one thin case, the matrix shows that too, and Chapter 7 told us what to do about it.
+**With AI.** Remember the guest list. Code can build this table for you, and GenQA Studio does. But a name with a check mark only means *someone* came; it does not mean it was the right person. A test that *points* to a risk is not always a test that *tests* it. You will see this in a few minutes.
 
 **Exercise 8.1 (paper).** For the coupon feature, write the boundary values for *"a percentage discount from 5% to 50%"* and the decision table for *apply a coupon* with three conditions: is the coupon valid? is it expired? are there items on sale in the order? Which rule surprised you?
 
@@ -174,9 +264,9 @@ This is the most important judge exercise of Part 3. Use everything from this ch
 
 **Discussion.**
 
-1. **TC-03 tests two of the three boundary values.** It fails 4 times (still open) and then a 5th (locked). It never tries a **6th** attempt. A lock that works on the 5th attempt and accidentally unlocks on the 6th would pass this test. It is labeled "boundary-value" and it is a good start; it is not yet a boundary value test.
+1. **TC-03 tests two of the three boundary values.** Remember the store: 8:59, 9:00, 9:01. It fails 4 times (still open) and then a 5th (locked). It never tries a **6th** attempt. A lock that works on the 5th attempt and accidentally unlocks on the 6th would pass this test. It is labeled "boundary-value" and it is a good start; it is not yet a boundary value test.
 2. **The lock duration is not tested at all.** Fifteen minutes, the second half of the rule, has no case: not 14:59, not 15:00. Neither is rule 4 of our decision table, the locked account with the correct password. R-02 is a **P1** risk, and the code check says it is covered, because one case points to it. Covered is not the same as tested well. This is exactly the exit criterion we added in Chapter 7.
-3. **TC-04 tests the opposite of R-04.** The risk is that a session lasts **longer** than 30 days. TC-04 checks that the session survives a browser restart. Useful, but it never checks day 31. The traceability line says R-04; the test does not test it. Also, a "state transition" case with one transition is a stretch of the name.
+3. **TC-04 tests the opposite of R-04.** Remember the phone: one test per arrow. The risk is that a session lasts **longer** than 30 days. TC-04 checks that the session survives a browser restart. Useful, but it never checks day 31. The traceability line says R-04; the test does not test it. Also, a "state transition" case with one transition is a stretch of the name.
 4. **TC-05 is the invention from Chapter 4, fully grown.** *"Invalid email format is rejected before submit"*, with the message *"Enter a valid email"*. Follow it back: the Requirements Analyst invented the rule *"Email must be a valid address format"* (Chapter 4). The Static Tester did not catch it (Chapter 5). The Test Architect turned it into "email validation" in the unit layer (Chapter 6). And now it is a P2 test case with an invented message, ready to be automated in the next chapter. **Four agents, four gates, one invented sentence.** If the developers never built email validation, this test fails, someone files a bug, and a team spends a morning on behavior nobody asked for.
 5. **Invented expected values everywhere.** The `/dashboard` URL and the "Dashboard" heading (TC-01), the message *"Email or password is incorrect"* (TC-02), *"Enter a valid email"* (TC-05). An expected result is a promise about the product. Only the product owner, the design or the running application can make it.
 6. **Reject, with precise feedback**, or fix it yourself before approving. Delete TC-05 or send its rule to the product owner. Add the 6th attempt to TC-03. Add cases for the lock duration (14:59 and 15:00) and for a locked account with the correct password. Change TC-04 to check day 31. Replace invented messages with "the error from the design" until someone confirms the text. Then approve.
@@ -194,12 +284,12 @@ The Test Designer lives in `packages/core/src/agents/test-designer.ts`. Worth a 
 ## Summary
 
 - Test cases should be **designed**, not just written. Techniques choose the few tests that find the most defects.
-- **Equivalence partitioning**: one test per class of inputs that behave the same. Its power is deleting duplicates.
-- **Boundary value analysis**: test below, at and above each edge. Defects love the edges.
-- **Decision tables** reveal forgotten combinations, like a locked account with the right password.
-- **State transition testing** follows history, and drawing the states often reveals open questions.
-- **Use cases** follow journeys; **error guessing** uses experience.
-- A **traceability matrix** makes gaps visible. Code can check that links exist; only you can check that a test really tests what it links to.
+- **Equivalence partitioning** (the soup): one test per group of inputs that behave the same. With AI, its power is deleting duplicates.
+- **Boundary value analysis** (the store open until 9): test just below, at and just above each limit.
+- **Decision tables** (the vending machine): every combination of conditions, including the one nobody thought about.
+- **State transition testing** (the phone lock): one test per move between states. Drawing the states often reveals open questions.
+- **Use cases** (the whole trip) follow journeys; **error guessing** (the mechanic) uses experience.
+- A **traceability matrix** (the guest list) makes gaps visible. Code can check that links exist; only you can check that a test really tests what it links to.
 - An invented rule from Chapter 4 survived four agents and became a test case. Every gate was a chance to stop it.
 
 That closes Part 3. We know what to test, where, in what order, and with which cases. In Part 4, let's turn those cases into automated tests. In the next chapter we will read the Playwright code the Automation Engineer generated, and you will see what happens when TC-05 becomes code.
