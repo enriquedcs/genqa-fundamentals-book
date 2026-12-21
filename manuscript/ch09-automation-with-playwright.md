@@ -54,11 +54,16 @@ Here is a small, complete test, written by hand, for the first rule of our lock.
 import { test, expect } from "@playwright/test";
 
 test("TC-02 wrong password shows an error", async ({ page }) => {
-  await page.goto("/login");                                   // go to the page
-  await page.getByLabel("Email").fill("ana@example.com");      // locator + action
-  await page.getByLabel("Password").fill("wrong-password");    // locator + action
-  await page.getByRole("button", { name: "Log in" }).click();  // locator + action
-  await expect(page.getByRole("alert")).toBeVisible();         // assertion
+  // go to the page
+  await page.goto("/login");
+  // locator + action
+  await page.getByLabel("Email").fill("ana@example.com");
+  // locator + action
+  await page.getByLabel("Password").fill("wrong-password");
+  // locator + action
+  await page.getByRole("button", { name: "Log in" }).click();
+  // assertion
+  await expect(page.getByRole("alert")).toBeVisible();
 });
 ```
 
@@ -95,7 +100,8 @@ export class LoginPage {
   constructor(readonly page: Page) {}
   email    = () => this.page.getByLabel("Email");
   password = () => this.page.getByLabel("Password");
-  submit   = () => this.page.getByRole("button", { name: "Log in" });
+  submit   = () =>
+    this.page.getByRole("button", { name: "Log in" });
 
   async login(email: string, password: string) {
     await this.email().fill(email);
@@ -158,12 +164,14 @@ It also leaves **notes for a human**: *"TC-03 needs an API hook to reset locked@
 Here is the generated TC-03:
 
 ```typescript
-test("TC-03 fifth failed attempt locks the account", async ({ loginPage }) => {
+test("TC-03 fifth failed attempt locks the account",
+  async ({ loginPage }) => {
   await loginPage.goto();
   for (let attempt = 1; attempt <= 5; attempt++) {
     await loginPage.login("locked@example.com", "wrong-password");
   }
-  await expect(loginPage.error).toContainText("locked for 15 minutes");
+  await expect(loginPage.error)
+    .toContainText("locked for 15 minutes");
 });
 ```
 
@@ -174,12 +182,15 @@ And the code checks, all green: every automatable case is covered, every case ID
 Those last checks come from a small **linter**: code that reads code and looks for known bad habits. Simplified from `automation-engineer.ts`:
 
 ```typescript
-check("no-hard-waits",    !/waitForTimeout\(|setTimeout\(/.test(code));
-check("no-only",          !/test\.only\(/.test(code));
-check("no-xpath",         !/xpath=/.test(code),        "warning");
-check("no-secrets",       !/password\s*[:=]\s*"[^"]{12,}"/i.test(code));
-check("has-assertions",    /expect\(/.test(code));
-check("user-facing",       /getBy(Role|Label|Text|TestId)\(/.test(code), "warning");
+check("no-hard-waits",
+  !/waitForTimeout\(|setTimeout\(/.test(code));
+check("no-only", !/test\.only\(/.test(code));
+check("no-xpath", !/xpath=/.test(code), "warning");
+check("no-secrets",
+  !/password\s*[:=]\s*"[^"]{12,}"/i.test(code));
+check("has-assertions", /expect\(/.test(code));
+check("user-facing",
+  /getBy(Role|Label|Text|TestId)\(/.test(code), "warning");
 ```
 
 Each line is a rule from this chapter, written so a machine can check it every time: *no sleeps, no forgotten `test.only` that silently skips the rest of the suite, no XPath, no secrets, at least one assertion, user-facing locators.*

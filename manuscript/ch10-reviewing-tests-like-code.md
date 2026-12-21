@@ -110,8 +110,13 @@ The Peer Reviewer has one rule that code enforces no matter what the model says.
 
 ```typescript
 finalize(review, input) {
-  const findings = [...review.findings, ...codeReviewFindings(input)];
-  const hasBlocker = findings.some((f) => f.severity === "blocker");
+  const findings = [
+    ...review.findings,
+    ...codeReviewFindings(input),
+  ];
+  const hasBlocker = findings.some(
+    (f) => f.severity === "blocker",
+  );
   const verdict = hasBlocker ? "request-changes" : review.verdict;
   return { ...review, findings, verdict };
 }

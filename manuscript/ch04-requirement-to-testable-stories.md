@@ -180,15 +180,18 @@ All three pass. Green everywhere. Should you approve? Keep that question in mind
 Here is the heart of the Requirements Analyst's instructions, the brief it receives on every run (trimmed):
 
 ```text
-Analyze the requirement the way a senior tester would before any test is written.
+Analyze the requirement the way a senior tester would
+before any test is written.
 Rules:
-- Write user stories with ids US-01, US-02... Each story has at least
-  two acceptance criteria in Given/When/Then form.
-- Extract explicit business rules (limits, formats, permissions) as short sentences.
-- Identify product risks with ids R-01, R-02... Rate likelihood and impact
-  from 1 (low) to 3 (high).
-- Do not invent behavior. When the requirement does not say something
-  you need, add it to openQuestions.
+- Write user stories with ids US-01, US-02... Each story
+  has at least two acceptance criteria in Given/When/Then
+  form.
+- Extract explicit business rules (limits, formats,
+  permissions) as short sentences.
+- Identify product risks with ids R-01, R-02... Rate
+  likelihood and impact from 1 (low) to 3 (high).
+- Do not invent behavior. When the requirement does not
+  say something you need, add it to openQuestions.
 ```
 
 Read it like a brief from Chapter 2. The role is "a senior tester". The instructions are our five steps, almost word for word. And the last rule is the one we followed by hand in step 2: **do not invent behavior; ask instead**.
@@ -200,19 +203,20 @@ Notice something about the checks you saw in the Studio. Code checks that the ID
 Here are the parts of the Requirements Analyst's work you need for this exercise, exactly as the mock returns them:
 
 ```text
-US-01 As a registered user, I want to log in with my email and password,
-      so that I can reach my dashboard.
-  - Given a registered user, When they submit a valid email and password,
-    Then they land on the dashboard
-  - Given a registered user, When they submit a wrong password, Then they see
-    'Email or password is incorrect' without revealing which field was wrong
+US-01 As a registered user, I want to log in with my email
+      and password, so that I can reach my dashboard.
+  - Given a registered user, When they submit a valid email
+    and password, Then they land on the dashboard
+  - Given a registered user, When they submit a wrong
+    password, Then they see 'Email or password is incorrect'
+    without revealing which field was wrong
 
-US-03 As a returning user, I want to stay signed in on my device,
-      so that I do not type my password every day.
-  - Given 'Remember me' is checked, When the user logs in, Then the session
-    lasts 30 days
-  - Given 'Remember me' is not checked, When the browser is closed, Then the
-    session ends
+US-03 As a returning user, I want to stay signed in on my
+      device, so that I do not type my password every day.
+  - Given 'Remember me' is checked, When the user logs in,
+    Then the session lasts 30 days
+  - Given 'Remember me' is not checked, When the browser is
+    closed, Then the session ends
 
 Business rules
   - Email must be a valid address format

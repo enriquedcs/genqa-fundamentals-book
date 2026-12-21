@@ -126,16 +126,20 @@ Below is the Static Tester from GenQA Studio, trimmed and simplified so it fits 
 export const staticTester = {
   id: "static-tester",
   name: "Static Tester",
-  role: "a reviewer who finds defects in requirements before a single line of code exists",
-  instructions: `Perform a static review of the requirement and its analysis.
-    You are testing the document, not the product.
-    Look for: ambiguity, missing cases, contradictions, untestable statements.
-    For every finding give a concrete suggestion that would make it testable.`,
+  role:
+    "a reviewer who finds defects in requirements " +
+    "before a single line of code exists",
+  instructions: `Perform a static review of the requirement
+    and its analysis. You are testing the document, not the
+    product. Look for: ambiguity, missing cases, contradictions,
+    untestable statements. For every finding give a concrete
+    suggestion that would make it testable.`,
 
   check(review, input) {
     return [
       check("stories-have-criteria", everyStoryHasCriteria),
-      check("score-matches-findings", scoreMatchesFindings, "warning"),
+      check("score-matches-findings", scoreMatchesFindings,
+            "warning"),
     ];
   },
 };
@@ -159,19 +163,25 @@ Here is a summary of what the Studio shows you after a Static Tester run on the 
 
 ```text
 Static Tester · login.md · context: payroll system
-Attempts: 2   (attempt 1 rejected: findings[3].type "vague" is not allowed)
+Attempts: 2
+  (attempt 1 rejected: findings[3].type "vague" is not allowed)
 Testability score: 94
 
 Findings
-ST-01  ambiguity   "fast"           No measurable target.
-ST-02  missing     lock rule        Does a successful login reset the counter?
-ST-03  missing     lock message     What does a locked user see?
-ST-04  ambiguity   "user-friendly"  No usability or accessibility criteria.
-ST-05  missing     admin unlock     Can an administrator unlock an account?
+ST-01  ambiguity  "fast"           No measurable target.
+ST-02  missing    lock rule        Does a successful login
+                                   reset the counter?
+ST-03  missing    lock message     What does a locked user see?
+ST-04  ambiguity  "user-friendly"  No usability or
+                                   accessibility criteria.
+ST-05  missing    admin unlock     Can an administrator
+                                   unlock an account?
 
 Checks
-✔ error    stories-have-criteria   Every story has acceptance criteria
-⚠ warning  score-matches-findings  Score above 90 with more than 3 findings
+✔ error    stories-have-criteria
+           Every story has acceptance criteria
+⚠ warning  score-matches-findings
+           Score above 90 with more than 3 findings
 ```
 
 Answer these four questions before you read the discussion:

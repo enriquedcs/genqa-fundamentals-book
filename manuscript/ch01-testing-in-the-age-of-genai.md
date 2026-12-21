@@ -280,20 +280,22 @@ Every chapter ends with the same kind of exercise: you judge an AI's work before
 **Exercise.** Below are findings an AI assistant might return for the login requirement. Some are excellent, some are padding, and one is wrong. Use the checklist to sort them into *accept*, *rewrite* and *reject* before you read the discussion. No peeking. Just kidding, but try.
 
 ```text
-F1  "fast" is not measurable. Suggest: login response under 2 seconds at the
-    95th percentile on the production network.
-F2  "user-friendly" is not measurable. Suggest: define accessibility and
-    usability criteria, e.g. WCAG 2.2 AA for the login form.
-F3  The requirement does not say whether the failed-attempt counter resets
-    after a successful login.
-F4  The requirement does not say what message a locked user sees, or whether
-    it differs from a wrong-password message.
+F1  "fast" is not measurable. Suggest: login response under 2
+    seconds at the 95th percentile on the production network.
+F2  "user-friendly" is not measurable. Suggest: define
+    accessibility and usability criteria, e.g. WCAG 2.2 AA for
+    the login form.
+F3  The requirement does not say whether the failed-attempt
+    counter resets after a successful login.
+F4  The requirement does not say what message a locked user
+    sees, or whether it differs from a wrong-password message.
 F5  Users must be able to log in with their phone number.
-F6  The requirement does not say what happens to a "Remember me" session when
-    the user changes their password.
+F6  The requirement does not say what happens to a "Remember me"
+    session when the user changes their password.
 F7  Test that the login button is blue.
-F8  Locking by email lets an attacker lock out any customer whose email they
-    know. Confirm with security whether this is acceptable.
+F8  Locking by email lets an attacker lock out any customer
+    whose email they know. Confirm with security whether this is
+    acceptable.
 F9  Test login with a valid email and password.
 F10 Test login with a valid email and password in Chrome.
 ```

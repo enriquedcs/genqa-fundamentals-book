@@ -112,7 +112,9 @@ You read the Static Tester's brief in Chapter 2. Now let's read the part that ma
 
 ```typescript
 finalize(review, input) {
-  const alreadyFound = review.findings.map((f) => f.reference + " " + f.issue);
+  const alreadyFound = review.findings.map(
+    (f) => f.reference + " " + f.issue,
+  );
   const extra = findVagueTerms(input.requirement)
     .filter((term) => !alreadyFound.join(" ").includes(term))
     .map((term) => ({
