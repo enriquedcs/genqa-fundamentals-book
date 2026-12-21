@@ -2,7 +2,7 @@
 
 <!-- STATUS: first draft (2026-12-21). Voice: style/voice-guide.md. Agent output: mock fixture for login.md. Lines <= 66 chars in code blocks. -->
 
-Have you ever written a bug report that came back with "cannot reproduce"? Or one that sat in the backlog for three sprints, because nobody understood how serious it was? You found a real problem, and it still did not get fixed. In my experience, that is one of the most frustrating moments in a tester's week.
+Have you ever written a bug report that came back with "cannot reproduce"? Or one that sat in the backlog for three sprints, because nobody understood how serious it was? And then there are the worst ones: the intermittent bugs. That slow response that appears one time in twenty, the timeout that only happens on Monday mornings, the error you *know* is there, but that disappears every time someone is watching. You found a real problem, and it still did not get fixed. In my experience, that is one of the most frustrating moments in a tester's week.
 
 A bug report is not a complaint. It is a small product, written for a very specific reader: a busy developer who has five minutes and twenty other tickets. If that reader can understand the problem, reproduce it and judge its importance in those five minutes, the bug gets fixed. If not, it waits.
 
@@ -13,6 +13,7 @@ This chapter closes Part 4 and the testing lifecycle. Our TC-03 test from Chapte
 By the end of this chapter you will be able to:
 
 - **classify a failure before reporting it**: product bug, test bug, environment problem or flaky test;
+- report **intermittent bugs**, the ones that appear only sometimes, with a pattern instead of a single run;
 - explain the difference between **severity** and **priority**, with examples;
 - write each part of a good bug report: title, environment, steps, expected, actual, evidence;
 - follow a bug through its **lifecycle**, from new to closed;
@@ -33,11 +34,33 @@ A red test has four possible causes:
 | **Product bug** | The software does the wrong thing | The account never locks |
 | **Test bug** | The test expects the wrong thing | The test waits for a text the design never had |
 | **Environment** | Data, configuration or network failed | The test user was already locked from an earlier run |
-| **Flaky** | It fails sometimes, for no product reason | Five clicks raced and one attempt was lost |
+| **Flaky test** | The test fails sometimes, for no product reason | Five clicks raced and one attempt was lost |
 
 Only the first one is a bug against the product. The others are bugs against **us**: our tests, our data, our environment. Reporting them as product bugs costs a developer time and costs you credibility. After two false alarms, people stop reading your reports.
 
 So the rule is: **classify first, report second.** And when the evidence is not enough to be sure, say so, and choose the less severe explanation until you know more.
+
+Careful with one trap: **a flaky test is not the same as an intermittent bug.** A flaky test fails because the *test* is unstable. An intermittent bug fails because the *product* is unstable, only sometimes. Both look the same in a red build: a failure that does not always happen. The difference is where the problem lives, and the next section shows how to find out.
+
+### Intermittent bugs: the ones that hide
+
+**In one sentence:** an intermittent bug is a real problem in the product that only appears sometimes, under conditions you do not control yet.
+
+**An everyday example.** Your car makes a strange noise, but only on cold mornings, only after a few minutes of driving. You take it to the mechanic at noon, and of course, it is silent. The noise is real. You just have not found the conditions that wake it up.
+
+Latency problems, timeouts, race conditions between two requests, a cache that expires at the wrong moment, a server that is slow only under load: these are the classic intermittent bugs. They are real, they hurt users, and they are the most likely to come back with "cannot reproduce".
+
+The trick is to stop trying to reproduce them *once* and start **collecting a pattern**:
+
+1. **Measure how often.** Run the test many times and count: *"fails 3 out of 20 runs"* is evidence; *"sometimes fails"* is an opinion.
+2. **Write down the conditions of every failure.** Time of day, environment, load, browser, data, what ran just before. Look for what the failures have in common.
+3. **Keep the facts from each failure.** Timestamps, request IDs, response times, traces and logs. A latency bug without timings is a rumor.
+4. **Compare with the runs that passed.** If the failures happen when the response takes more than 3 seconds, and the passes when it takes less, you have just found the condition.
+5. **Report the pattern, not one run.** *"Login times out in 3 of 20 runs, always when the auth service responds in more than 3 s; traces attached."* That report gets fixed.
+
+And before calling it a product bug, rule out the test: is it a sleep, a shared user, a race in the test code (Chapter 9)? If the test is clean and the failures still follow a pattern, the product is the one with the problem.
+
+**With AI.** Remember the car on cold mornings: the pattern hides in many runs, not in one. This is a great job for AI: give an agent the logs and timings of fifty runs and ask it to find what the failures have in common. Machines are patient with large piles of data in a way people are not. But check its conclusion against the numbers yourself, and remember: "cannot reproduce" does not mean "not a bug". It means "not reproduced yet".
 
 ### Severity and priority are not the same
 
@@ -168,7 +191,8 @@ In the Studio, the Bug Reporter only runs when a failed run is provided: on the 
 
 ## Summary
 
-- **Classify before you report**: product bug, test bug, environment or flaky. Only the first is a bug against the product.
+- **Classify before you report**: product bug, test bug, environment or flaky test. Only the first is a bug against the product.
+- **Intermittent bugs** are real: collect a **pattern** (how often, under which conditions, with timings and traces) instead of one run. "Cannot reproduce" means "not reproduced yet".
 - **Severity** is the harm to users; **priority** is the order of work. The tester proposes severity; the business decides priority.
 - A report that gets fixed has a clear **title**, **environment**, **preconditions**, numbered **steps**, an **expected** result from a real source, an **actual** result with facts only, and **evidence**.
 - The **bug lifecycle** goes from New to Closed, and the tester verifies the fix.
