@@ -2,21 +2,35 @@
 
 <!-- STATUS: first draft (2026-12-20). Voice: style/voice-guide.md. Agent output: mock fixture for login.md. First chapter where code is the topic. -->
 
-Have you ever been told "now automate it" as if automation were a button? In my experience, that sentence has started more bad test suites than any other. Automation is not the end of testing. It is a way to **repeat** the checks we designed, quickly and reliably, every time the code changes, so people can spend their time on what machines cannot do.
+Have you ever spent a whole afternoon automating one test? Finding the right selector, fighting a button that was not ready, rewriting the same login steps for the tenth time. For years, *writing* the automation was the hard part, and the bottleneck of every testing team.
 
-This is the first chapter where code is the main topic. If you have never written test code, relax: you do not need to write it from scratch. In a world where an AI agent produces the first version in seconds, the most valuable skill is **reading** test code and judging whether it really tests what it claims. That is what we will practise.
+That changed. Today an AI agent writes the first version of a Playwright suite in seconds: Page Objects, fixtures, one test per case, all neatly organized. You will see it in this chapter. So the hard part moved. It is no longer writing the test. It is **reading it and deciding whether it really tests what it claims**. A suite that took a week to write by hand can now be produced before your coffee gets cold, and it can be wrong just as fast.
 
-Our tests will use **Playwright**, a framework for testing web applications through a real browser, with **TypeScript**. The ideas, though, apply to any tool: locators, waiting, assertions, independence and readability have been the heart of UI automation for many years, and they will outlive any framework.
+Let's be clear about what AI changes in automation and what it does not:
+
+| What AI makes easier | What still needs you |
+|---|---|
+| Writing the first version of the code | Knowing if the assertions prove anything |
+| Following patterns: Page Objects, fixtures, naming | Knowing if the expected texts and URLs are real |
+| Explaining code you do not understand, line by line | Spotting flakiness: timing, shared data, order |
+| Updating locators when the screen changes | Deciding if a "fixed" test is hiding a real bug |
+
+This is the first chapter where code is the main topic. If you have never written test code, relax: you do not need to write it from scratch. You need to read it, the way you read a test case, and ask good questions. That is what we will practise.
+
+Our tests use **Playwright**, a framework for testing web applications through a real browser, with **TypeScript**. The ideas apply to any tool: locators, waiting, assertions, independence and readability have been the heart of UI automation for many years, and they will outlive any framework, and any AI.
 
 ## What you will learn
 
 By the end of this chapter you will be able to:
 
+- explain what an AI automation agent does well, and where it usually fails: invented texts, shared data, weak assertions;
 - decide what is worth automating and what should stay manual;
 - read a Playwright test and name its parts: locator, action and assertion;
 - explain why **user-facing locators** and **auto-waiting** make tests stable, and why "sleeps" make them fragile;
 - recognize Page Objects and fixtures in real code;
 - keep tests **independent**, and keep secrets out of the code;
+- use AI to **explain** test code you do not understand, and check that the explanation matches the code;
+- understand "self-healing" tests, and why a test that fixes itself can hide a real bug;
 - read AI-generated test code with a five-question method, and find what it gets wrong.
 
 ## The fundamental, done by a human
@@ -99,6 +113,20 @@ Two habits separate suites that last from suites that rot:
 
 - **Every test stands alone.** It creates the data it needs, ideally through the API (Chapter 6), and does not depend on another test running first. Tests that share a user, or rely on order, pass alone and fail together.
 - **No secrets in the code.** Real passwords and keys come from **environment variables**, settings that live outside the code, like `process.env.TEST_USER_PASSWORD`. Code is shared, copied and pasted into tickets; secrets must not travel with it.
+
+### Let AI explain the code to you
+
+If you come from manual testing, here is one of the best uses of AI you will find: **ask it to explain code you do not understand.** Paste a test and ask, *"explain this line by line, in simple words, as if I were new to programming."* In seconds you get a patient tutor that never gets tired of your questions.
+
+One rule: **check the explanation against the code.** A model can explain what the code *should* do instead of what it *does*. If it says *"this test checks that the account is locked"*, find the exact line that checks it. If you cannot find it, the explanation is describing a wish, not the code. That habit alone will make you a better reviewer than many people who write code every day.
+
+### Tests that fix themselves
+
+Some tools, many of them with AI, offer **self-healing tests**: when a locator stops working because the screen changed, the tool finds the element another way and updates the test automatically. The button was called "Log in", now it is called "Sign in"; the test heals and stays green.
+
+That sounds perfect, and sometimes it is: it saves hours of maintenance after a harmless redesign. But think like a tester for a second. What if the rename was **not** intended? What if the button now says "Sign up", and users are creating new accounts when they wanted to log in? The test healed itself around a real bug and reported green.
+
+The rule is simple: **a healed test is a change that a person must review**, like any other change to the code. Healing can propose; you decide. Sound familiar?
 
 ### Five questions to read any test
 
@@ -213,6 +241,9 @@ The generated files run against a real application, not against the Studio. The 
 - **Never sleep.** Wait for the thing you need. Auto-waiting covers the element, not the server.
 - **Page Objects** and **fixtures** keep tests short and changes local. **Screenplay** is an alternative for large suites.
 - Tests must be **independent**, and **secrets** live in environment variables.
+- AI makes **writing** automation cheap; **reading and judging** it is the skill now.
+- Ask AI to **explain** code you do not understand, then find each claim in the code.
+- A **self-healing** test is a change to review, not a fix to trust: it can heal around a real bug.
 - Read any test with **five questions**; the third one, *would it fail if the feature broke?*, matters most.
 - The generated suite had good habits and passed every check, and still contained a race condition, shared data, an invented test and invented texts.
 
