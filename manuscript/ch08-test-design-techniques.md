@@ -31,7 +31,7 @@ Before we start, here are all the techniques in one sentence each. If you only r
 |---|---|
 | **Equivalence partitioning** | Group the inputs that behave the same, and test one from each group. |
 | **Boundary value analysis** | Test the edges of each group, because that is where bugs hide. |
-| **Decision table** | When several conditions mix, write every combination and its result. |
+| **Decision table** | When several conditions mix, write the combinations that change the result. |
 | **State transition** | When the result depends on what happened before, test every move from one state to another. |
 | **Use case** | Follow a real user's journey from start to end. |
 | **Error guessing** | Use experience to test what usually breaks. |
@@ -89,14 +89,14 @@ Look at the lock duration row. Is the account open at exactly 15:00, or only aft
 
 ### Decision tables
 
-**In one sentence:** when several conditions mix, write every combination in a table, with the result each one should give.
+**In one sentence:** when several conditions mix, write in a table the combinations that change the result, and join the ones that give the same result.
 
-**An everyday example.** A vending machine asks two questions: did you put in enough money? Is the product in stock? Two questions, two answers each, four combinations: you get the product, you get your money back, you get a "sold out" message... It is easy to forget one combination, unless you write them all in a table.
+**An everyday example.** A vending machine asks two questions: did you put in enough money? Is the product in stock? If the product is sold out, it does not matter how much money you put in: you get a "sold out" message. So instead of four combinations, you only need three columns: enough money and in stock (you get the product), not enough money and in stock (it asks for more), and sold out (no matter the money). Fewer columns, and none of the important ones forgotten.
 
 **How it works:**
 
 1. List the conditions (the yes/no questions).
-2. Write every combination as a column.
+2. Write the combinations as columns. When one condition does not change the result, write a dash (–) and join those combinations into one column.
 3. For each column, write the expected result.
 4. Look for the column nobody thought about.
 
@@ -111,7 +111,11 @@ Look at the lock duration row. Is the account open at exactly 15:00, or only aft
 
 Rule 4 is the one teams forget: *a locked account with the correct password must still be rejected.* If a developer checks the password before checking the lock, the lock is useless. The table puts that case right in front of you.
 
-**With AI.** Remember the vending machine: every combination, not only the usual ones. AI tends to write the combinations people usually write, which are the happy ones. Ask for the complete table, then look for your "rule 4": the combination that seems strange, and is exactly where the bug is.
+**Do you really write every combination?** No. Three yes/no questions give 8 combinations; ten questions would give 1,024. Nobody writes that. Look at our table: it has four columns, not eight, because of the dashes. When the account is locked, it does not matter if the password is right or wrong: the result is the same, so one column covers both. That is the trick: **join the combinations that give the same result, and keep separate only the ones that change it.**
+
+When even that is too many, for example a form with ten options, teams use **pairwise testing**: a smaller set of tests where every *pair* of values appears at least once. Many bugs come from two conditions meeting, not ten, so pairs catch most of them with far fewer tests. And risk still decides: the combinations that touch a P1 risk always get their own column.
+
+**With AI.** Remember the vending machine: "sold out" wins, whatever the money. Asking an AI for the decision table is a great use of it, because it is fast at listing combinations. But it tends to list the usual, happy ones, or every combination without joining any. Ask it to join the columns that give the same result, then look for your "rule 4": the combination that seems strange, and is exactly where the bug is.
 
 ### State transition testing
 
@@ -286,7 +290,7 @@ The Test Designer lives in `packages/core/src/agents/test-designer.ts`. Worth a 
 - Test cases should be **designed**, not just written. Techniques choose the few tests that find the most defects.
 - **Equivalence partitioning** (the soup): one test per group of inputs that behave the same. With AI, its power is deleting duplicates.
 - **Boundary value analysis** (the store open until 9): test just below, at and just above each limit.
-- **Decision tables** (the vending machine): every combination of conditions, including the one nobody thought about.
+- **Decision tables** (the vending machine): the combinations that change the result, with a dash for the conditions that do not matter. For many conditions, **pairwise testing**. Always include the one nobody thought about.
 - **State transition testing** (the phone lock): one test per move between states. Drawing the states often reveals open questions.
 - **Use cases** (the whole trip) follow journeys; **error guessing** (the mechanic) uses experience.
 - A **traceability matrix** (the guest list) makes gaps visible. Code can check that links exist; only you can check that a test really tests what it links to.
