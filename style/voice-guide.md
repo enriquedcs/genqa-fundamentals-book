@@ -38,3 +38,7 @@ Newbies: junior QA, manual testers moving to AI, students, developers. Define ev
 
 ## Independence
 Do not reuse text, examples, figures or code from *Agentic QA* (licensed to Packt).
+
+## Print format
+- Paperback is 6 x 9 in. Keep every line in code blocks and text blocks at 66 characters or less, so nothing overflows the margin.
+- Prefer tables of up to 4 columns; 5 columns only with short cells.
