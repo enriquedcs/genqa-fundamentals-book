@@ -6,14 +6,27 @@ Have you ever written a bug report that came back with "cannot reproduce"? Or on
 
 A bug report is not a complaint. It is a small product, written for a very specific reader: a busy developer who has five minutes and twenty other tickets. If that reader can understand the problem, reproduce it and judge its importance in those five minutes, the bug gets fixed. If not, it waits.
 
+Now add AI to the picture. A red build used to mean a tester reading logs for an hour before writing a single line. Today an agent reads the error, the log and the trace in seconds and hands you a polished report: clear title, numbered steps, severity, priority, evidence. It looks exactly like the work of a senior tester. That is the good news, and also the danger, because a polished report is very easy to trust and very hard to question.
+
+| What AI makes easier | What still needs you |
+|---|---|
+| Writing a clear report from a failure in seconds | Deciding if it is really a product bug |
+| Pulling facts from long logs and traces | Checking every fact was really observed |
+| Finding patterns across many failed runs | Confirming the pattern with the numbers |
+| Grouping failures that are the same bug | Knowing if the expected result has a real source |
+
+The skill moves again, as in every chapter: from *writing* the report to *judging* it before anyone else reads it.
+
 This chapter closes Part 4 and the testing lifecycle. Our TC-03 test from Chapter 9 just failed in the pipeline. Let's learn to turn a failure into a report that gets fixed, by hand, and then meet the last agent of the crew, the Bug Reporter. Be ready: this failure is the end of a story that started in Chapter 4.
 
 ## What you will learn
 
 By the end of this chapter you will be able to:
 
+- explain what AI changes in bug reporting, and why a polished AI report still needs a person before it is filed;
 - **classify a failure before reporting it**: product bug, test bug, environment problem or flaky test;
 - report **intermittent bugs**, the ones that appear only sometimes, with a pattern instead of a single run;
+- use AI to find patterns in many failed runs and to group duplicates, and check what it concludes;
 - explain the difference between **severity** and **priority**, with examples;
 - write each part of a good bug report: title, environment, steps, expected, actual, evidence;
 - follow a bug through its **lifecycle**, from new to closed;
@@ -191,6 +204,7 @@ In the Studio, the Bug Reporter only runs when a failed run is provided: on the 
 
 ## Summary
 
+- AI writes polished reports and reads long logs in seconds. The skill moves from **writing** the report to **judging** it before it is filed.
 - **Classify before you report**: product bug, test bug, environment or flaky test. Only the first is a bug against the product.
 - **Intermittent bugs** are real: collect a **pattern** (how often, under which conditions, with timings and traces) instead of one run. "Cannot reproduce" means "not reproduced yet".
 - **Severity** is the harm to users; **priority** is the order of work. The tester proposes severity; the business decides priority.
