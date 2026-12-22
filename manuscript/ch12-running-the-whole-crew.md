@@ -21,7 +21,7 @@ By the end of this chapter you will be able to:
 
 ## The fundamental, done by a human
 
-### Orchestration, in one sentence
+### Orchestration
 
 **In one sentence:** orchestration is deciding who works when, passing each one's work to the next, and checking it at the right moments.
 
