@@ -53,6 +53,8 @@ Only the first one is a bug against the product. And a small warning about words
 
 So the rule is: **classify first, report second.** And when the evidence is not enough to be sure, say so, and choose the less severe explanation until you know more.
 
+**With AI.** Remember the car that does not start: check the fuel before calling the mechanic. AI is fast at proposing a class, and it reads the error and the log better than most of us at 9 a.m. But agents tend to blame the product, because the failure *looks* like a product problem. Ask for the evidence behind the class, and look at the other three causes yourself before you accept "product bug".
+
 Careful with one trap: **a flaky test is not the same as an intermittent bug.** A flaky test fails because the *test* is unstable. An intermittent bug fails because the *product* is unstable, only sometimes. Both look the same in a red build: a failure that does not always happen. The difference is where the problem lives, and the next section shows how to find out.
 
 ### Intermittent bugs: the ones that hide
@@ -86,7 +88,13 @@ And before calling it a product bug, rule out the test: is it a sleep, a shared 
 
 They usually go together, but not always. A typo in the company name on the home page: trivial severity, P1 priority. A crash in a report that one internal user opens once a year: major severity, P3 priority. The tester proposes severity, because it is about facts. The business decides priority, because it is about plans. A good report gives both, and explains them.
 
+**With AI.** Remember the brakes and the radio. AI can propose a severity, and with the acceptance criteria and the risk map in its context it often gets it right. But two things to watch. First, agents tend to **inflate**: a failure on a login page "sounds" critical, so it becomes critical, before anyone knows if the product is even wrong. Second, AI cannot know the business plans behind **priority**: the release next week, the client demo, the contract. Use the AI's proposal as a starting point, read its reason, and let the people who own the plans decide priority.
+
 ### The anatomy of a report that gets fixed
+
+**In one sentence:** a good report lets a busy developer understand, reproduce and judge the problem in five minutes.
+
+**An everyday example.** A good recipe: the name of the dish, what you need before you start, the steps in order, and a photo of how it should look. If a step is missing, you end up with a different dish.
 
 Here are the parts, in the order a developer reads them:
 
@@ -101,6 +109,8 @@ Here are the parts, in the order a developer reads them:
 
 Two more habits make a big difference. **One problem per report**, so each one can be fixed and closed on its own. And **neutral words**: describe the behavior, never the person. *"The lock is not applied"* is a fact; *"someone forgot the lock again"* is a fight.
 
+**With AI.** Remember the recipe with the photo of the dish. AI writes beautiful recipes: every field filled, every step numbered, neutral words every time. That is exactly the risk. A model fills every field even when it does not know the answer, so a missing fact becomes an invented one. Before you trust an AI report, check two fields with extra care: the **expected result** (where does it come from? quote the story) and the **actual result** (was every sentence really observed in the evidence?). You will see why in a few minutes.
+
 ### The bug lifecycle
 
 **In one sentence:** a bug moves through states, from the moment you report it until someone confirms it is gone.
@@ -113,6 +123,8 @@ Two more habits make a big difference. **One problem per report**, so each one c
 The usual path is **New → Triaged → In progress → Fixed → Verified → Closed**. A bug can also be **Rejected** (it is not a bug), marked as **Duplicate**, or **Deferred** to a later release. And if the verification fails, it goes back to **Reopened**.
 
 Notice who is at both ends. The tester **opens** the bug, and the tester **verifies** the fix and closes it. That last step matters: a bug is not fixed when a developer says so; it is fixed when a test, run by someone else, proves it.
+
+**With AI.** Remember the package delivery. AI helps along the way: it can spot that a new failure is a **duplicate** of an open bug, summarize a long discussion for the triage meeting, or suggest which tests to re-run after a fix. What it should not do is move a bug to *Verified* or *Closed* on its own. "Delivered" means someone opened the door and saw the package. A bug is closed when a real test run, reviewed by a person, shows it is gone.
 
 **Exercise 11.1 (paper).** The coupon feature from Chapter 3: a customer applies a 50% coupon to a 100 MXN order and the total shows -50 MXN. Write the full report: title, environment, preconditions, steps, expected (quote the rule!), actual, evidence, severity, priority and classification.
 
