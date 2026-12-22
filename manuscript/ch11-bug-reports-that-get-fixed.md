@@ -49,7 +49,7 @@ A red test has four possible causes:
 | **Environment** | Data, configuration or network failed | The test user was already locked from an earlier run |
 | **Flaky test** | The test fails sometimes, for no product reason | Five clicks raced and one attempt was lost |
 
-Only the first one is a bug against the product. The others are bugs against **us**: our tests, our data, our environment. Reporting them as product bugs costs a developer time and costs you credibility. After two false alarms, people stop reading your reports.
+Only the first one is a bug against the product. And a small warning about words: a *product bug* is a bug in the product, wherever you find it, in staging or on your laptop. It is not the same as a *production bug*, which only says the bug appeared in production, with real users. Our TC-03 failed in staging: if it is a product bug, we caught it before it became a production bug. That is the whole point of testing. The others are bugs against **us**: our tests, our data, our environment. Reporting them as product bugs costs a developer time and costs you credibility. After two false alarms, people stop reading your reports.
 
 So the rule is: **classify first, report second.** And when the evidence is not enough to be sure, say so, and choose the less severe explanation until you know more.
 
