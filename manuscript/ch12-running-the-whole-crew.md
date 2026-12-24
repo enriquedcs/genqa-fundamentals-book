@@ -6,7 +6,7 @@ Have you ever watched a busy restaurant kitchen through the window? Each cook ha
 
 That is our crew. Eight agents, each one at its station, passing work to the next. And you are the chef at the pass.
 
-In Parts 2 to 4 we met each agent alone, one chapter at a time. Now let's run them all together. We will see the three ways to run the crew, decide where the gates belong in a real team, and look back at the journey of one invented sentence, which is the best argument I know for why the pass exists.
+In Parts 2 to 4 we met each agent alone, one chapter at a time. Now let's run them all together. We will see the three ways to run the crew, decide where the gates belong in a real team, and look back at the journey of one hallucination, which is the best argument I know for why the pass exists.
 
 ## What you will learn
 
@@ -47,12 +47,14 @@ Teams already have moments where this work happens. The crew does not replace th
 
 Read the right-hand column again. Every row has a person. The crew changes *how fast* the material arrives at each moment, not *who decides* in it.
 
-### The journey of one invented sentence
+### The journey of one hallucination
+
+In Chapter 1 we gave it a name: a hallucination. Here it is, one invented sentence, and the journey it took through the crew.
 
 Before we choose where the gates go, let's look back at something we followed through the whole book. In Chapter 4 the Requirements Analyst added a business rule that nobody wrote: *"Email must be a valid address format."* Here is what happened to that one sentence:
 
 {width: "95%"}
-![The journey of one invented sentence through the crew. One line to fix at the first gate; a test, code and a review to undo at the end.](images/ch12-journey-of-an-invention.png)
+![The journey of one hallucination through the crew. One line to fix at the first gate; a test, code and a review to undo at the end.](images/ch12-journey-of-an-invention.png)
 
 1. **Requirements Analyst** (Chapter 4): invented the rule.
 2. **Static Tester** (Chapter 5): did not catch it.
