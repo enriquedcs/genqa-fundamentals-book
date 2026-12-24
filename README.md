@@ -21,4 +21,4 @@
 | 2 Quality Starts in the Requirement | 4–5 | first draft |
 | 3 Designing the Testing | 6–8 | first draft |
 | 4 Automation and Feedback | 9–11 | first draft |
-| 5 The Studio in Your Team | 12–14 | ch12 first draft; ch13–14 outline |
+| 5 The Studio in Your Team | 12–14 | first draft |
