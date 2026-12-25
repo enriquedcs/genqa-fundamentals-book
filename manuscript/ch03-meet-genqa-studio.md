@@ -61,7 +61,7 @@ T> The commands and versions in this book can change over the years. If a step d
 {width: "90%"}
 ![The home page of GenQA Studio: the crew of eight agents, one per stage of the testing lifecycle.](images/ch03-home.png)
 
-The first screen is a map of the whole book. Under **The crew** you see eight cards, one per agent, in the order of the testing lifecycle: Requirements Analyst, Static Tester, Test Architect, Test Planner, Test Designer, Automation Engineer, Peer Reviewer and Bug Reporter. Each card says which testing fundamental it covers, in small green letters: requirements analysis, static testing, test architecture and so on. Those are the chapters of Parts 2 to 4.
+The first screen is a map of the whole book. Under **The crew** you see eight numbered rows, one per agent, in the order of the testing lifecycle: Requirements Analyst, Static Tester, Test Architect, Test Planner, Test Designer, Automation Engineer, Peer Reviewer and Bug Reporter. Each row says which testing fundamental it covers, in small green letters (requirements analysis, static testing, test architecture and so on), and which chapter of this book teaches it. Those are the chapters of Parts 2 to 4.
 
 Scroll down and you find three short columns: **AI drafts**, **Code verifies**, **You sign off**. Sound familiar? It is the rule of this book, printed on the front door.
 
@@ -71,10 +71,10 @@ At the top there are two buttons. **Open the Studio** runs the whole crew; **Try
 
 ## Second stop: One agent, one module
 
-Click the **Static Tester** card. You already know this agent from Chapters 1 and 2, so it is the perfect place to start.
+Click the **Static Tester** row. You already know this agent from Chapters 1 and 2, so it is the perfect place to start.
 
 {width: "90%"}
-![A module page: the requirement on top, the Run button, and the result card with the agent's work.](images/ch03-module.png)
+![A module page after a run: the list of modules on the left, the Run button, and the result card with the agent's work.](images/ch03-module.png)
 
 The page has three parts:
 
@@ -84,7 +84,7 @@ The page has three parts:
 
 After a moment a **result card** appears. Read it slowly, top to bottom, because every chapter from now on will ask you to judge one of these:
 
-- **The header** shows the agent's name and, on the right, which model answered and how long it took, for example `mock-1 · 52 ms`. If the agent needed a second attempt (Chapter 2, step 3), it says so here too.
+- **The header** shows the agent's name and, on the right, which model answered, how long it took and how many tokens went in and out, for example `mock-1 · 51 ms · 582 → 174 tokens`. Tokens are how models read and how cloud models charge; Chapter 13 explains why that number matters. If the agent needed a second attempt (Chapter 2, step 3), it says so here too.
 - **The work itself.** For the Static Tester: a testability meter (62 out of 100) and a table of findings with an ID, a type, where the problem is, the issue and a suggestion.
 - **A small `code` tag** next to some finding IDs. That is the finding that code added, not the model: the vague word "user-friendly". You predicted this in Chapter 1. Now you see it.
 - **Code checks**, at the bottom: how many passed, and a mark next to each one. A ✖ is an error, a ⚠ is a warning, exactly as in Chapter 2.
