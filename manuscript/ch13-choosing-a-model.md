@@ -21,6 +21,7 @@ By the end of this chapter you will be able to:
 
 - explain in simple words what a **token**, a **cloud model**, a **local model** and a **context window** are;
 - compare the **mock**, a **cloud model** and a **local model** on quality, cost, privacy and speed;
+- explain why the **same question can get different answers**, even from the same model;
 - answer the **privacy** question first: what are you allowed to send?;
 - estimate what a run of the crew **costs**, and know what makes the number grow;
 - use the **cost controls** in GenQA Studio: the cache, a model per agent, and gates;
@@ -297,6 +298,7 @@ Both wrap any provider. That is why the mock is never cached (its answers are al
 
 - There is no best model, only the right one for a job, a budget and a set of rules. **Choosing a model is testing.**
 - **Tokens** are how models read and how cloud providers charge. **Cloud** models are usually stronger and paid per token; **local** models are free per run and private, but depend on your machine. The **context window** is the size of the desk.
+- The same question can get **different answers**: the model writes word by word, one different word changes the rest, even the lowest temperature is not a promise, and the model behind a name can change. Compare **findings, not sentences**, and run more than once.
 - Answer the **privacy** question first. Never real customer data, never secrets, and follow your company's policy.
 - **Do the cost math once:** tokens in times price in, plus tokens out times price out. Retries, size, re-runs and people make it grow. The biggest cost is your review time.
 - Use the **cost controls**: the cache, a model per agent, and gates that stop the crew early.
