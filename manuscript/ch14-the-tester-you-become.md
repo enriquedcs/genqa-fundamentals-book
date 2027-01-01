@@ -10,7 +10,7 @@ So the question changes. Not "will AI take my job?" but "what kind of tester do 
 
 | What AI takes off your plate | What grows in value |
 |---|---|
-| First drafts: stories, cases, code, reports | Knowing what "good" looks like |
+| First drafts: stories, cases, code, reports | Knowing what a good result looks like |
 | Repetitive reviews, formatting, summaries | Judgment at the gates |
 | Searching logs and patterns | Asking the right question |
 | Typing | Explaining, advocating, deciding |
