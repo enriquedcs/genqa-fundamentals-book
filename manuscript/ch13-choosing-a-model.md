@@ -32,23 +32,23 @@ By the end of this chapter you will be able to:
 
 ### Five words before we compare
 
-**Token.** *In one sentence:* a token is a small piece of text, often a piece of a word, and it is how a model reads and how most cloud providers charge.
+**Token.** A token is a small piece of text, often a piece of a word, and it is how a model reads and how most cloud providers charge.
 
-*An everyday example:* a taxi meter. The meter does not care where you are going; it counts. Cloud models count tokens in (what you send) and tokens out (what they answer). A rough rule for English: about four characters per token. The mock uses exactly that rule to estimate its tokens, so the numbers you saw in Chapter 12 are estimates, not a bill.
+Think of a taxi meter. The meter does not care where you are going; it counts. Cloud models count tokens in (what you send) and tokens out (what they answer). A rough rule for English: about four characters per token. The mock uses exactly that rule to estimate its tokens, so the numbers you saw in Chapter 12 are estimates, not a bill.
 
-**Cloud model.** *In one sentence:* a model that runs on someone else's computers; you send your text over the internet and pay for the tokens.
+**Cloud model.** A model that runs on someone else's computers; you send your text over the internet and pay for the tokens.
 
-**Local model.** *In one sentence:* a model that runs on your own computer; nothing leaves your machine and each run is free, but your machine does all the work.
+**Local model.** A model that runs on your own computer; nothing leaves your machine and each run is free, but your machine does all the work.
 
-*An everyday example for both:* eating at a restaurant or cooking at home. At the restaurant (cloud) the kitchen is bigger than yours, the chef is better, and you pay for every plate. At home (local) it is free and private, but you need a good kitchen, and dinner may take longer and taste simpler.
+Think of eating at a restaurant or cooking at home. At the restaurant (cloud) the kitchen is bigger than yours, the chef is better, and you pay for every plate. At home (local) it is free and private, but you need a good kitchen, and dinner may take longer and taste simpler.
 
-**Context window.** *In one sentence:* the context window is how much text a model can read at once.
+**Context window.** The context window is how much text a model can read at once.
 
-*An everyday example:* the size of your desk. A requirement, a context file, the instructions and the work of the agents before must all fit on the desk at the same time. When they do not fit, something falls off, and the model never sees it.
+Think of the size of your desk. A requirement, a context file, the instructions and the work of the agents before must all fit on the desk at the same time. When they do not fit, something falls off, and the model never sees it.
 
-**Baseline.** *In one sentence:* a baseline is what you compare against.
+**Baseline.** A baseline is what you compare against.
 
-*An everyday example:* your weight on the first day of a diet. Without it, "I lost weight" means nothing. In this chapter the mock is our baseline for the *flow* (format, steps, tokens), and your own review is the baseline for *quality*.
+Think of your weight on the first day of a diet. Without it, "I lost weight" means nothing. In this chapter the mock is our baseline for the *flow* (format, steps, tokens), and your own review is the baseline for *quality*.
 
 ### Four questions to compare any engine
 
@@ -65,9 +65,9 @@ And a fifth question that tables usually forget: **do you get the same answer tw
 
 ### Why the same question gets different answers
 
-**In one sentence:** a model does not look up an answer; it writes one, word by word, choosing each next word from several good options, so two runs can take different paths.
+**A model does not look up an answer; it writes one, word by word, choosing each next word from several good options, so two runs can take different paths.**
 
-**An everyday example.** Ask a colleague to explain the login lockout rule on Monday, and again on Friday. Both times the explanation is right, but the words are not the same, the order changes, and maybe on Friday they forget one detail. Nobody thinks your colleague is broken. That is how people explain things. A model explains things in a similar way.
+Ask a colleague to explain the login lockout rule on Monday, and again on Friday. Both times the explanation is right, but the words are not the same, the order changes, and maybe on Friday they forget one detail. Nobody thinks your colleague is broken. That is how people explain things. A model explains things in a similar way.
 
 **How it works.** Remember Chapter 2: a model writes its answer one token at a time. For each next token it has a list of candidates, each with a probability. "The requirement does not say..." could continue with *"how fast"*, *"what response time"* or *"which target"*, all reasonable. Four things decide which path a run takes:
 
@@ -90,9 +90,9 @@ Runs 1 and 2 say the same thing with other words: that is consistent. Run 3 lost
 
 ### Privacy first: it decides before quality
 
-**In one sentence:** before you ask "which model is best?", ask "what am I allowed to send?".
+**Before you ask "which model is best?", ask "what am I allowed to send?".**
 
-**An everyday example.** You would not read a confidential contract out loud in a coffee shop, even if the coffee is excellent. The quality of the coffee is not the point.
+You would not read a confidential contract out loud in a coffee shop, even if the coffee is excellent. The quality of the coffee is not the point.
 
 **How it works.** Three checks, in this order:
 
@@ -106,9 +106,9 @@ If the answer to the first check is "nothing leaves the company", the choice is 
 
 ### Cost: do the math once
 
-**In one sentence:** the cost of a run is the tokens in times the price of a token in, plus the tokens out times the price of a token out.
+**The cost of a run is the tokens in times the price of a token in, plus the tokens out times the price of a token out.**
 
-**An everyday example.** The taxi again: the fare is the distance times the price per kilometer, plus the waiting time. Easy to estimate before you get in.
+The taxi again: the fare is the distance times the price per kilometer, plus the waiting time. Easy to estimate before you get in.
 
 Let's do it with real numbers from our crew. The whole crew on the login requirement used about 5,700 tokens in and 2,850 tokens out (the mock's estimate, printed on the last line when you run the whole crew from the terminal). Now let's imagine a provider that charges $2 per million tokens in and $10 per million tokens out. These prices are invented to keep the math easy; real prices change often, so check your provider's page.
 
@@ -135,17 +135,17 @@ GenQA Studio has three controls, and you have met them all:
 - **A model per agent.** Not every agent needs the strongest model.
 - **Gates.** With *Step by step*, a rejection stops the crew. Every stage you do not run is a stage you do not pay for. Chapter 12's first gate is also the cheapest one in money.
 
-**A model per agent, in one sentence:** give each agent the cheapest model that does its job well.
+**A model per agent** means giving each agent the cheapest model that does its job well.
 
-*An everyday example:* a hospital does not send the senior surgeon to take your temperature. It also does not send the student to operate.
+Think of a hospital: it does not send the senior surgeon to take your temperature. It also does not send the student to operate.
 
 Which agents need judgment? Look back at the book. The invented sentence was born in the **Requirements Analyst**, the **Static Tester** missed it, the **Peer Reviewer** approved it, and the **Bug Reporter** built a report on invented text. Those are the agents where a weak model hurts most. Agents that fill a structure from approved inputs may do well with a cheaper model. *May.* Do not assume it; test it. That is the next section.
 
 ### Testing the model: build a small exam
 
-**In one sentence:** to choose a model, give every candidate the same exam and grade them with the same rubric.
+**To choose a model, give every candidate the same exam and grade them with the same rubric.**
 
-**An everyday example.** A driving test: same route, same examiner, same checklist, for every candidate. Nobody gets their license because they drive a nicer car.
+Think of a driving test: same route, same examiner, same checklist, for every candidate. Nobody gets their license because they drive a nicer car.
 
 **How it works.**
 

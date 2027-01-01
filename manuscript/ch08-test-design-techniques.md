@@ -41,9 +41,9 @@ Now let's take them one by one.
 
 ### Equivalence partitioning
 
-**In one sentence:** group the inputs that behave the same, and test one value from each group instead of testing them all.
+**Group the inputs that behave the same, and test one value from each group instead of testing them all.**
 
-**An everyday example.** When you cook soup, you do not taste every spoonful. One spoon tells you how the whole pot tastes. But if you cook two pots, you taste each one. A *group* is a pot; one test is one spoon.
+When you cook soup, you do not taste every spoonful. One spoon tells you how the whole pot tastes. But if you cook two pots, you taste each one. A *group* is a pot; one test is one spoon.
 
 **How it works:**
 
@@ -64,9 +64,9 @@ The same idea works for the credentials. Four groups: correct email and password
 
 ### Boundary value analysis
 
-**In one sentence:** test the edges of each group, because that is where bugs hide.
+**Test the edges of each group, because that is where bugs hide.**
 
-**An everyday example.** A store says it is "open until 9 p.m." What happens at 8:59, at 9:00 and at 9:01? That is exactly where the confusion lives: is 9:00 still open? Software has the same problem with every limit.
+A store says it is "open until 9 p.m." What happens at 8:59, at 9:00 and at 9:01? That is exactly where the confusion lives: is 9:00 still open? Software has the same problem with every limit.
 
 **How it works:**
 
@@ -89,9 +89,9 @@ Look at the lock duration row. Is the account open at exactly 15:00, or only aft
 
 ### Decision tables
 
-**In one sentence:** when several conditions mix, write in a table the combinations that change the result, and join the ones that give the same result.
+**When several conditions mix, write in a table the combinations that change the result, and join the ones that give the same result.**
 
-**An everyday example.** A vending machine asks two questions: did you put in enough money? Is the product in stock? If the product is sold out, it does not matter how much money you put in: you get a "sold out" message. So instead of four combinations, you only need three columns: enough money and in stock (you get the product), not enough money and in stock (it asks for more), and sold out (no matter the money). Fewer columns, and none of the important ones forgotten.
+A vending machine asks two questions: did you put in enough money? Is the product in stock? If the product is sold out, it does not matter how much money you put in: you get a "sold out" message. So instead of four combinations, you only need three columns: enough money and in stock (you get the product), not enough money and in stock (it asks for more), and sold out (no matter the money). Fewer columns, and none of the important ones forgotten.
 
 **How it works:**
 
@@ -119,9 +119,9 @@ When even that is too many, for example a form with ten options, teams use **pai
 
 ### State transition testing
 
-**In one sentence:** when the result depends on what happened before, draw the states and test every move from one to another.
+**When the result depends on what happened before, draw the states and test every move from one to another.**
 
-**An everyday example.** Your phone. The same button does different things depending on whether the phone is **locked** or **unlocked**. And after several wrong PINs, it locks you out for a while. What happens next depends on the *state*, not only on what you press.
+Think of your phone. The same button does different things depending on whether the phone is **locked** or **unlocked**. And after several wrong PINs, it locks you out for a while. What happens next depends on the *state*, not only on what you press.
 
 **How it works:**
 
@@ -146,9 +146,9 @@ Every arrow is a test. And the dashed arrow is a gift: drawing the states reveal
 
 ### Use case testing
 
-**In one sentence:** follow a real user's journey from start to end, including the moments when things go wrong.
+**Follow a real user's journey from start to end, including the moments when things go wrong.**
 
-**An everyday example.** Testing a car by driving a whole trip, from home to the office, and not only checking the brakes in the garage. On the way you meet traffic, a closed street, a detour: the alternative paths.
+It is like testing a car by driving a whole trip, from home to the office, and not only checking the brakes in the garage. On the way you meet traffic, a closed street, a detour: the alternative paths.
 
 **How it works:**
 
@@ -162,9 +162,9 @@ Every arrow is a test. And the dashed arrow is a gift: drawing the states reveal
 
 ### Error guessing
 
-**In one sentence:** use experience to test the things that usually break.
+**Use experience to test the things that usually break.**
 
-**An everyday example.** A mechanic who listens to an engine for ten seconds and says "check the belt". No formula, just years of seeing the same problems.
+Think of a mechanic who listens to an engine for ten seconds and says "check the belt". No formula, just years of seeing the same problems.
 
 **How it works:**
 
@@ -178,9 +178,9 @@ Every arrow is a test. And the dashed arrow is a gift: drawing the states reveal
 
 ### The traceability matrix
 
-**In one sentence:** a table that checks that every story and every risk has at least one test, so the gaps become visible.
+**A table that checks that every story and every risk has at least one test, so the gaps become visible.**
 
-**An everyday example.** A guest list at a party. Every name on the list, and next to it, whether that person arrived. An empty line means somebody is missing.
+Think of a guest list at a party. Every name on the list, and next to it, whether that person arrived. An empty line means somebody is missing.
 
 **How it works:**
 
