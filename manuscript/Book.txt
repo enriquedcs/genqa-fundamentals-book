@@ -18,6 +18,7 @@ part5.md
 ch12-running-the-whole-crew.md
 ch13-choosing-a-model.md
 ch14-the-tester-you-become.md
+references.md
 appendix-a-setup.md
 appendix-b-glossary.md
 appendix-c-prompt-library.md
