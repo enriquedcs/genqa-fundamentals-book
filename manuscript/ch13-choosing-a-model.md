@@ -60,7 +60,32 @@ Here is the comparison in one table. Read it as a starting point, not as a law: 
 | Where does your text go? | Nowhere | To the provider's servers | Stays on your machine |
 | How fast is it? | Instant | Seconds | Depends on your machine |
 
-And a fifth question that tables usually forget: **do you get the same answer twice?** The mock, always. A real model, usually something close, but not always. Keep that in mind; we will test it.
+And a fifth question that tables usually forget: **do you get the same answer twice?** The mock, always. A real model, usually something close, but not always. Why? Let's stop here for a moment, because this surprises almost everyone the first time.
+
+### Why the same question gets different answers
+
+**In one sentence:** a model does not look up an answer; it writes one, word by word, choosing each next word from several good options, so two runs can take different paths.
+
+**An everyday example.** Ask a colleague to explain the login lockout rule on Monday, and again on Friday. Both times the explanation is right, but the words are not the same, the order changes, and maybe on Friday they forget one detail. Nobody thinks your colleague is broken. That is how people explain things. A model explains things in a similar way.
+
+**How it works.** Remember Chapter 2: a model writes its answer one token at a time. For each next token it has a list of candidates, each with a probability. "The requirement does not say..." could continue with *"how fast"*, *"what response time"* or *"which target"*, all reasonable. Four things decide which path a run takes:
+
+1. **Temperature.** With a higher temperature, the model picks less likely words more often; with a low one, it sticks to the most likely. GenQA Studio keeps it low, but low is not zero, so small choices still happen.
+2. **One different word changes the rest.** The answer is built on itself: every new word depends on the words before it. If run 2 picks a different word in the first line, everything after it is written from a slightly different starting point. Like taking a different exit on the highway: same city, different road.
+3. **Even "zero" is not a promise.** At the lowest temperature, the provider's computers still do millions of calculations in slightly different order, depending on how busy they are. Tiny rounding differences can tip a close choice the other way. Rare, but real.
+4. **The model behind the name can change.** Some providers improve the model behind the same name from time to time. Same name, same prompt, a different answer next month. Many providers let you choose a fixed, dated version; when you can, use it for your exam.
+
+And one more, on our side: **the question itself changes more often than we think.** A longer context file, a requirement with one sentence edited, the work of the agents before in a different order. For the model, that is a new question.
+
+**What this means for a tester.** Different words are fine; **different facts** are not. Look at three runs of the Static Tester on the same requirement:
+
+- Run 1: *"No response-time target is given."*
+- Run 2: *"The requirement does not define how fast login must be."*
+- Run 3: the finding is missing.
+
+Runs 1 and 2 say the same thing with other words: that is consistent. Run 3 lost a finding: that is the problem we test for. So we compare **findings, not sentences**, against the answer key (your oracle from Chapter 10), and we run more than once. It is the same idea behind the checks in code from Chapter 2: what must never vary, code verifies; what may vary, a person judges.
+
+**With AI.** Remember your colleague on Monday and Friday. You would not judge them on one explanation, and you should not judge a model on one run. Three runs, same requirement, cache off: if the facts hold, you can trust it more. If they move, you just learned something important before your team did. And in Chapter 14, when the product itself uses AI, you will use this same habit to test it.
 
 ### Privacy first: it decides before quality
 
