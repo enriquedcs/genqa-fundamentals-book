@@ -122,6 +122,8 @@ There are many styles of leadership, and that is a topic for another book. But t
 
 A book that helped me in the past is *The Leader Who Had No Title*, by Robin Sharma. Some people tell me, "Sure, but you already had the position." And I answer: when I started, I had no position at all. I just dared to guide, and I kept growing from there.
 
+One line from that book stayed with me: *"Victims recite problems. Leaders present solutions."* I changed it a little for the people I lead. I tell them: complain to me, always; I want to hear it. But then, let's find the solutions together. I prefer that to the old-style leader who says "don't bring me problems, only solutions." I like breaking that paradigm, because looking for solutions together is what makes the difference between a good leader and an average one.
+
 So if you want to lead, my advice is simple: dare to guide. And if you fail? It does not matter. Let's keep trying.
 
 ## The agent does it
