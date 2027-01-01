@@ -72,11 +72,11 @@ And one more, from the seven principles in Chapter 1: **absence of errors is a f
 
 Six skills, all practiced in this book:
 
-1. **Writing a good brief and context.** *In one sentence:* tell the agent its role, what to do, what it knows, the format and when it is done. You practiced it with the five-part brief (Chapter 2) and the context file (Chapter 12). It is the same skill as briefing a new colleague.
-2. **Judging AI output.** *In one sentence:* read every draft as a reviewer, with a checklist, not as a fan. Every "Judge the agent" section was this skill. The GenQA review checklist from Chapter 1 is yours to keep.
-3. **Reading code with AI's help.** *In one sentence:* you do not need to write all the code; you need to understand what it checks. Chapter 9 showed how to ask an agent to explain a test line by line, and the five questions to ask any test.
-4. **Placing gates.** *In one sentence:* decide where a person must look and where a check is enough. Chapter 12: the first gate is the cheapest, P1 risks stay human, and a gate that never rejects anything may not be read.
-5. **Measuring models.** *In one sentence:* choose engines with an exam, not with rankings. Chapter 13.
+1. **Writing a good brief and context.** Tell the agent its role, what to do, what it knows, the format and when it is done. You practiced it with the five-part brief (Chapter 2) and the context file (Chapter 12). It is the same skill as briefing a new colleague.
+2. **Judging AI output.** Read every draft as a reviewer, with a checklist, not as a fan. Every "Judge the agent" section was this skill. The GenQA review checklist from Chapter 1 is yours to keep.
+3. **Reading code with AI's help.** You do not need to write all the code; you need to understand what it checks. Chapter 9 showed how to ask an agent to explain a test line by line, and the five questions to ask any test.
+4. **Placing gates.** Decide where a person must look and where a check is enough. Chapter 12: the first gate is the cheapest, P1 risks stay human, and a gate that never rejects anything may not be read.
+5. **Measuring models.** Choose engines with an exam, not with rankings. Chapter 13.
 6. **Testing products that use AI.** This one is new, so let's give it its own section.
 
 ### When the product itself uses AI
