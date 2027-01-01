@@ -114,7 +114,15 @@ Three rules keep it honest:
 - **A next step you can do this week.** "Learn automation" is not a step. "Run the Chapter 9 test and change one locator" is.
 - **Share it.** With your lead, a colleague, a community. A plan nobody knows about is easy to forget.
 
-<!-- ENRIQUE: optional. A short real story of your own path: how you went from tester to leading quality engineering, and one skill you are glad you kept or grew. Only real events. -->
+And if one of your three skills is leading, let me tell you what I learned.
+
+Leading is not easy, and honestly, not everybody wants it. Being in charge of people usually means more work and more responsibility. But leading does not start with a title. In my case, it started as influence: I knew some processes well, I helped others with them, and little by little I earned their trust. Helping, really helping, is something that helped me then and still helps me today. Later came delegating, and careful here: delegating does not mean the leader does nothing. The leader sets the example, and keeps helping.
+
+There are many styles of leadership, and that is a topic for another book. But three habits keep working for me: listen to people, stay close to them, and keep growing both the technical side and the soft skills. The soft skills take longer, much longer, and the only way to grow them is practice.
+
+A book that helped me in the past is *The Leader Who Had No Title*. Some people tell me, "Sure, but you already had the position." And I answer: when I started, I had no position at all. I just dared to guide, and I kept growing from there.
+
+So if you want to lead, my advice is simple: dare to guide. And if you fail? It does not matter. Let's keep trying.
 
 ## The agent does it
 
