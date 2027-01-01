@@ -214,17 +214,18 @@ The first line confirms what ran:
 Provider: <provider> · model: <model name> · cache: off
 ```
 
-Run each engine three times, on each requirement of your exam, and fill a card like this one. The mock row is real; the other rows are yours.
+Run each engine three times, on each requirement of your exam, and fill a card like this one. The first two rows are real: the mock, and my own run with a small local model on the login requirement. The last rows are yours. Write them in your notebook, not in the book, so you can compare your numbers with mine and run the exam again when a new model appears.
 
 | Engine | Tokens in → out | Format retries | Same result 3 times? |
 |---|---|---|---|
 | Mock | 646 → 689 | 0 | Always |
-| Cloud: ________ | ________ | ____ | ____ |
-| Local: ________ | ________ | ____ | ____ |
+| Local, small model (mine) | ~1,200 → ~1,300 | 0 | No |
+| Cloud: your model | ________ | ____ | ____ |
+| Local: your model | ________ | ____ | ____ |
 
 Then put the findings of each run next to your answer key, and count findings and inventions. That part has no command. It is your job, and the most important column.
 
-<!-- ENRIQUE: optional. Your own results running GenQA Studio with a local model: the machine, the model, the time per run, what it got right and what it invented. Real numbers only. -->
+I ran this exam myself, on my own laptop, a MacBook Air with 24 GB of memory, with a small local model built for code (about seven billion parameters). Each run took between one and one and a half minutes, about 1,200 tokens in and 1,300 out, and cost nothing. Then I read the three reports. The model never flagged "fast" or "user-friendly" on its own; code did. Two runs gave me stories with a single acceptance criterion, and again it was code, not the model, that warned me. Two runs invented a "2 seconds" target that the requirement never mentions. Two suggested telling users that an email is not registered, exactly the leak we discussed as R-03 in Chapter 11. One even proposed changing the lockout rule, a decision that belongs to the business, not to a reviewer. And no two runs found the same things. Was it useless? No. It was free, it stayed on my machine, and the code checks caught what the model missed. But I would not let it review a requirement without a person at the gate.
 
 ### 3. A model per agent
 
