@@ -36,9 +36,9 @@ By the end of this chapter you will be able to:
 
 ### First, ask: is it really a product bug?
 
-**In one sentence:** before you write a bug report, find out *what* failed: the product, the test, the environment, or just bad luck.
+**Before you write a bug report, find out *what* failed: the product, the test, the environment, or just bad luck.**
 
-**An everyday example.** Your car does not start. Before calling the mechanic, you check: is there fuel? Is it the right key? Did you leave the lights on all night? Most of the time, the engine is fine.
+Your car does not start. Before calling the mechanic, you check: is there fuel? Is it the right key? Did you leave the lights on all night? Most of the time, the engine is fine.
 
 A red test has four possible causes:
 
@@ -59,9 +59,9 @@ Careful with one trap: **a flaky test is not the same as an intermittent bug.** 
 
 ### Intermittent bugs: the ones that hide
 
-**In one sentence:** an intermittent bug is a real problem in the product that only appears sometimes, under conditions you do not control yet.
+**An intermittent bug is a real problem in the product that only appears sometimes, under conditions you do not control yet.**
 
-**An everyday example.** Your car makes a strange noise, but only on cold mornings, only after a few minutes of driving. You take it to the mechanic at noon, and of course, it is silent. The noise is real. You just have not found the conditions that wake it up.
+Your car makes a strange noise, but only on cold mornings, only after a few minutes of driving. You take it to the mechanic at noon, and of course, it is silent. The noise is real. You just have not found the conditions that wake it up.
 
 Latency problems, timeouts, race conditions between two requests, a cache that expires at the wrong moment, a server that is slow only under load: these are the classic intermittent bugs. They are real, they hurt users, and they are the most likely to come back with "cannot reproduce".
 
@@ -79,9 +79,9 @@ And before calling it a product bug, rule out the test: is it a sleep, a shared 
 
 ### Severity and priority are not the same
 
-**In one sentence:** severity is how much it hurts the user; priority is how soon the business wants it fixed.
+**Severity is how much it hurts the user; priority is how soon the business wants it fixed.**
 
-**An everyday example.** In a car, broken brakes are severe: someone can get hurt. A broken radio is not severe. But if you are about to sell the car tomorrow and the radio is the first thing the buyer will test, the radio may be your top priority tonight.
+In a car, broken brakes are severe: someone can get hurt. A broken radio is not severe. But if you are about to sell the car tomorrow and the radio is the first thing the buyer will test, the radio may be your top priority tonight.
 
 - **Severity** describes the impact: *critical* (people are blocked or harmed, data is lost, security fails), *major* (an important function is broken), *minor* (a workaround exists), *trivial* (cosmetic).
 - **Priority** describes the order of work: P1 (now), P2 (this cycle), P3 (when possible).
@@ -92,9 +92,9 @@ They usually go together, but not always. A typo in the company name on the home
 
 ### The anatomy of a report that gets fixed
 
-**In one sentence:** a good report lets a busy developer understand, reproduce and judge the problem in five minutes.
+**A good report lets a busy developer understand, reproduce and judge the problem in five minutes.**
 
-**An everyday example.** A good recipe: the name of the dish, what you need before you start, the steps in order, and a photo of how it should look. If a step is missing, you end up with a different dish.
+Think of a good recipe: the name of the dish, what you need before you start, the steps in order, and a photo of how it should look. If a step is missing, you end up with a different dish.
 
 Here are the parts, in the order a developer reads them:
 
@@ -113,9 +113,9 @@ Two more habits make a big difference. **One problem per report**, so each one c
 
 ### The bug lifecycle
 
-**In one sentence:** a bug moves through states, from the moment you report it until someone confirms it is gone.
+**A bug moves through states, from the moment you report it until someone confirms it is gone.**
 
-**An everyday example.** A package delivery: ordered, shipped, out for delivery, delivered. And sometimes: returned, lost, or delivered to the wrong address.
+Think of a package delivery: ordered, shipped, out for delivery, delivered. And sometimes: returned, lost, or delivered to the wrong address.
 
 {width: "85%"}
 ![The bug lifecycle. The tester opens the loop and the tester closes it.](images/ch11-bug-lifecycle.png)

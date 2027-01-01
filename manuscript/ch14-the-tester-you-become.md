@@ -45,9 +45,9 @@ Notice one more thing: **each step kept the one before it.** Automation did not 
 
 ### Skills to keep
 
-**In one sentence:** the skills to keep are the ones that tell you whether the agent's work is right.
+**The skills to keep are the ones that tell you whether the agent's work is right.**
 
-**An everyday example.** Calculators did not remove the need to know math. They removed long division by hand. The person who knows that 19 times 21 is "about 400" catches the calculator's typo; the person who does not, copies it.
+Calculators did not remove the need to know math. They removed long division by hand. The person who knows that 19 times 21 is "about 400" catches the calculator's typo; the person who does not, copies it.
 
 Here is the map, with the chapter where you practiced each one:
 
@@ -66,9 +66,9 @@ And one more, from the seven principles in Chapter 1: **absence of errors is a f
 
 ### Skills to grow
 
-**In one sentence:** the skills to grow are the ones that let you work *with* agents instead of next to them.
+**The skills to grow are the ones that let you work *with* agents instead of next to them.**
 
-**An everyday example.** When cars arrived, the best coachmen did not become worse at their job. Some became drivers, some became mechanics, some designed roads. The horse sense stayed; the tools changed.
+When cars arrived, the best coachmen did not become worse at their job. Some became drivers, some became mechanics, some designed roads. The horse sense stayed; the tools changed.
 
 Six skills, all practiced in this book:
 
@@ -83,9 +83,9 @@ Six skills, all practiced in this book:
 
 More and more products have AI inside: a chat that answers customers, a button that summarizes a document, a search that "understands" the question. Someone has to test them. Guess who.
 
-**In one sentence:** testing an AI feature is testing a component that can give a different answer every time, and can be confidently wrong.
+**Testing an AI feature is testing a component that can give a different answer every time, and can be confidently wrong.**
 
-**An everyday example.** A new employee at an information desk. Friendly, fast, knows a lot. But you would still check: does she give the same answer to the same question? Does she say "I don't know" when she doesn't, or does she invent? Does she follow the store's rules when a customer insists? Does she treat every customer the same way?
+Think of a new employee at an information desk: friendly, fast, knows a lot. But you would still check: does she give the same answer to the same question? Does she say "I don't know" when she doesn't, or does she invent? Does she follow the store's rules when a customer insists? Does she treat every customer the same way?
 
 **How it works.** The fundamentals still apply: requirements, risks, techniques, oracles. Four new habits, one for each question of the information desk:
 
@@ -98,7 +98,7 @@ This is a whole field, and it is growing. But notice: every habit above is a tes
 
 ### Your growth plan, on one page
 
-**In one sentence:** a growth plan is a short list of skills, where you are today, your next step and a date.
+**A growth plan is a short list of skills, where you are today, your next step and a date.**
 
 Here is the template, with one example row:
 

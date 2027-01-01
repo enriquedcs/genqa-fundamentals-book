@@ -23,9 +23,9 @@ By the end of this chapter you will be able to:
 
 ### Orchestration
 
-**In one sentence:** orchestration is deciding who works when, passing each one's work to the next, and checking it at the right moments.
+**Orchestration is deciding who works when, passing each one's work to the next, and checking it at the right moments.**
 
-**An everyday example.** The restaurant kitchen. The head chef does not cook every dish. They decide the order, make sure each station gets what it needs, and check the plates at the pass.
+Think of a restaurant kitchen. The head chef does not cook every dish. They decide the order, make sure each station gets what it needs, and check the plates at the pass.
 
 Three words carry the whole idea:
 
